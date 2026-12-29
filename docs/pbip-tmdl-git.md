@@ -1,5 +1,7 @@
 # Project Files (PBIP), TMDL, and Git
 
+*Educational only, provided "as is." Not professional advice. See the [full disclaimer](../README.md#important-disclaimer).*
+
 [Back to the main guide](../README.md)
 
 A `.pbix` file is one closed package. You cannot see what changed between two versions. A **Power BI project (PBIP)** saves the same report as a folder of text files, so you can compare versions, review changes, and undo mistakes with Git.

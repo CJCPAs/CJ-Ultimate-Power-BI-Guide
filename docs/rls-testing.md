@@ -1,5 +1,7 @@
 # Testing Row-Level Security
 
+*Educational only, provided "as is." Not professional advice. See the [full disclaimer](../README.md#important-disclaimer).*
+
 [Back to the main guide](../README.md) | [How to create roles](../README.md#row-level-security-rls)
 
 A role that looks right in Desktop can still show the wrong people the wrong rows. This page gives you a test plan with expected numbers. It uses the [sample contractor data](accounting-finance-patterns.md#1-the-sample-data).

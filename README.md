@@ -5,7 +5,7 @@
 
 > **⚠️ DISCLAIMER: EDUCATIONAL PURPOSES ONLY**
 >
-> This guide is for **informational and educational purposes only** and does not constitute professional accounting, data engineering, software, security, or technical advice. The information may contain errors, be incomplete, or become outdated as Microsoft releases new versions. **Always verify information against [official Microsoft documentation](https://learn.microsoft.com/en-us/power-bi/)** and test thoroughly before relying on a report. See the [full disclaimer](#important-disclaimer) below.
+> This guide is for **informational and educational purposes only** and does not constitute professional accounting, tax, legal, data engineering, software, security, or technical advice. Using it does not create a client relationship. It was written with AI assistance and may contain errors, be incomplete, or become outdated as Microsoft releases new versions. It is provided "as is" and is not affiliated with Microsoft. **Always verify information against [official Microsoft documentation](https://learn.microsoft.com/en-us/power-bi/)** and test thoroughly before relying on a report. See the [full disclaimer](#important-disclaimer) below.
 
 ---
 
@@ -3703,25 +3703,33 @@ You now have a solid base for building Power BI reports. Remember:
 
 **THIS GUIDE IS FOR INFORMATIONAL AND EDUCATIONAL PURPOSES ONLY.**
 
-### AI-Assisted Content
+**AI-Assisted Content:** This guide was written and edited with the help of artificial intelligence (AI), using publicly available information about Power BI. AI can produce statements that sound right and are wrong. The formulas and scripts were not all run in Power BI before publication, and you should not assume a licensed professional has checked every statement.
 
-This guide was written and edited with the assistance of artificial intelligence (AI) using publicly available information about Power BI. It may contain errors, outdated information, or inaccuracies. The formulas and scripts were not all run in Power BI before publication.
+**Not Professional Advice:** This guide is not accounting, tax, legal, security, or technical advice, and it does not replace a professional who knows your facts. Your data, systems, and reporting requirements are your own, and the examples may not fit them.
 
-### Please Note
+**No Professional Relationship:** Reading, downloading, or using this guide, opening an issue, or suggesting a change does not create a CPA-client, attorney-client, or any other professional relationship with the authors, contributors, or any firm associated with them. Replies to issues are general information too. Professional services are provided only under a signed engagement letter. That letter governs those services, and nothing here changes it.
 
-**Not Professional Advice:** This guide is not a substitute for professional accounting, legal, security, or technical advice. Your data, systems, and reporting requirements are your own, and the examples may not fit them.
+**Accuracy Not Guaranteed:** The content may be incomplete, out of date, or wrong. Features, prices, limits, and dates change. Confirm them with Microsoft before you buy, plan, or rely on them.
 
 **Your Responsibility:** You are responsible for:
-- Checking formulas, code, and techniques before you use them
-- Agreeing report totals with your source records
-- Following your organization's policies and the laws that apply to your data
-- Using your own professional judgment
+- Testing formulas, code, and techniques on a copy of your data before you use them
+- Agreeing report totals with your source records before anyone relies on a report
+- Testing security, including row-level security, before you share a report
+- Backing up your files, and following the laws, contracts, and policies that apply to your data
 
-**Prices, limits, and dates change.** Confirm them with Microsoft before you buy or plan.
+**Sample Data:** The companies, people, and amounts in the examples and sample files are invented.
 
-**No Affiliation:** Power BI, Microsoft Fabric, Excel, and Azure are trademarks of Microsoft. This guide is independent and is not endorsed by or affiliated with Microsoft.
+**No Warranty:** This guide, including its templates, examples, formulas, and sample files, is provided **"AS IS" and "AS AVAILABLE," WITHOUT WARRANTY OF ANY KIND**, express or implied, including any implied warranty of merchantability, fitness for a particular purpose, accuracy, or non-infringement.
 
-**No Liability:** The authors and contributors shall not be liable for any errors or omissions, or for any losses or damages arising from the use of this information.
+**Limitation of Liability:** **TO THE FULLEST EXTENT PERMITTED BY LAW, THE AUTHORS, CONTRIBUTORS, PUBLISHERS, AND ANY FIRM OR ORGANIZATION ASSOCIATED WITH THEM ARE NOT LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR FOR ANY LOST PROFITS, LOST DATA, TAXES, PENALTIES, OR INTEREST, ARISING FROM THIS GUIDE OR ITS USE. THIS APPLIES WHATEVER THE LEGAL THEORY, INCLUDING NEGLIGENCE**, and even if they were told such damages were possible. Some places do not allow some of these limits, so part of this may not apply to you. If one part cannot be enforced, the rest still applies.
+
+**No Affiliation:** Power BI, Microsoft Fabric, Excel, and Azure are trademarks of the Microsoft group of companies. This is an independent guide. It is not endorsed by, sponsored by, or affiliated with Microsoft. Other product names belong to their owners and are used only to identify the products.
+
+**Do Not Post Confidential Information:** Issues and pull requests can be read by others. Do not include client data, credentials, or personal information. Nothing you post here is confidential or privileged.
+
+**Outside Links:** Links are for convenience. We do not control or endorse those sites, and their content can change.
+
+**If you do not agree with this disclaimer, please do not use this guide.**
 
 ---
 

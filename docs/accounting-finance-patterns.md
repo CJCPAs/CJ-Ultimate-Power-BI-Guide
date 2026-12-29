@@ -1,5 +1,7 @@
 # Accounting and Finance Patterns
 
+*Educational only, provided "as is." Not professional advice. See the [full disclaimer](../README.md#important-disclaimer).*
+
 [Back to the main guide](../README.md)
 
 Build a trial balance, a P&L, and a percentage-of-completion WIP schedule from one general ledger table. Sample files are included, so you can check your own model against the expected numbers on this page.
