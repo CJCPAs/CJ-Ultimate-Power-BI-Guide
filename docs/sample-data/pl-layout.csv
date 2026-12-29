@@ -1,0 +1,8 @@
+Line,LineOrder,FromSort,ToSort
+Revenue,1,10,10
+Cost of revenue,2,20,20
+Gross profit,3,10,20
+Overhead,4,40,40
+Operating income,5,10,40
+Other,6,60,60
+Net income,7,10,60

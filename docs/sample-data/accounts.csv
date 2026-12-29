@@ -1,0 +1,18 @@
+Account,AccountName,Statement,Section,SectionSort
+1000,Cash,BS,Assets,1
+1100,Accounts receivable,BS,Assets,1
+1200,Contract assets (underbillings),BS,Assets,1
+1500,"Equipment, net",BS,Assets,1
+2000,Accounts payable,BS,Liabilities,2
+2200,Contract liabilities (overbillings),BS,Liabilities,2
+2300,Provision for contract losses,BS,Liabilities,2
+3000,Common stock,BS,Equity,3
+3100,Retained earnings,BS,Equity,3
+4000,Contract billings,PL,Revenue,10
+4100,Revenue - WIP adjustment,PL,Revenue,10
+5000,Direct job costs,PL,Cost of revenue,20
+5900,Provision for contract losses expense,PL,Cost of revenue,20
+6000,Office salaries,PL,Overhead,40
+6100,Rent and insurance,PL,Overhead,40
+6200,Depreciation,PL,Overhead,40
+7000,Interest expense,PL,Other,60
