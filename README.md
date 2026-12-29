@@ -1,7 +1,28 @@
-# The Ultimate Power BI Guide - The Greatest Database of All Time
+# The Ultimate Power BI Guide
 
-> **The Complete, Simplified Guide to Microsoft Power BI**
+> **A free, plain-English guide to Microsoft Power BI**
 > From absolute beginner to advanced user - with click-by-click instructions, real examples, and common mistakes to avoid.
+
+> **⚠️ DISCLAIMER: EDUCATIONAL PURPOSES ONLY**
+>
+> This guide is for **informational and educational purposes only** and does not constitute professional accounting, tax, legal, data engineering, software, security, or technical advice. Using it does not create a client relationship. It was written with AI assistance and may contain errors, be incomplete, or become outdated as Microsoft releases new versions. It is provided "as is" and is not affiliated with Microsoft. **Always verify information against [official Microsoft documentation](https://learn.microsoft.com/en-us/power-bi/)** and test thoroughly before relying on a report. See the [full disclaimer](#important-disclaimer) below.
+
+---
+
+## Start Here
+
+This guide is for people who work with numbers and want to report on them in Power BI: accountants, analysts, and small business owners. The early sections assume no experience. You need a Windows PC to follow the Desktop steps.
+
+| If you want to... | Go to |
+|-------------------|-------|
+| Build your first report | [Your First Report](#your-first-report---complete-tutorial) |
+| Know what it costs and who needs a license | [Licensing](#licensing) |
+| Build a trial balance, P&L, or WIP schedule, with sample files | [Accounting and Finance Patterns](docs/accounting-finance-patterns.md) |
+| Limit who sees which rows | [Row-Level Security](#row-level-security-rls), then [Testing Row-Level Security](docs/rls-testing.md) |
+| Fix something that is broken | [Troubleshooting Guide](#troubleshooting-guide) |
+| Check whether a feature you use is going away | [Retirements and Deadlines](#retirements-and-deadlines) |
+| Track changes to a report with Git | [Project Files, TMDL, and Git](docs/pbip-tmdl-git.md) |
+| Use visual calculations or DAX functions of your own | [Newer DAX Features](docs/newer-dax-features.md) |
 
 ---
 
@@ -24,6 +45,8 @@
 10. [DAX - From Basics to Advanced](#dax---from-basics-to-advanced)
 11. [Measures vs Calculated Columns](#measures-vs-calculated-columns)
 12. [Advanced DAX Patterns](#advanced-dax-patterns)
+    - Separate page: [Accounting and Finance Patterns](docs/accounting-finance-patterns.md) (trial balance, P&L, WIP)
+    - Separate page: [Newer DAX Features](docs/newer-dax-features.md) (visual calculations, user-defined functions)
 
 ### Part 4: Visualizations
 13. [Visualizations](#visualizations)
@@ -43,6 +66,7 @@
 
 ### Part 7: Security and Sharing
 23. [Row-Level Security (RLS)](#row-level-security-rls)
+    - Separate page: [Testing Row-Level Security](docs/rls-testing.md)
 24. [Publishing to Power BI Service](#publishing-to-power-bi-service)
 25. [Scheduled Refresh](#scheduled-refresh)
 
@@ -50,12 +74,17 @@
 26. [Performance Optimization Deep Dive](#performance-optimization-deep-dive)
 27. [External Tools](#external-tools)
 28. [Best Practices](#best-practices)
+    - Separate page: [Project Files (PBIP), TMDL, and Git](docs/pbip-tmdl-git.md)
 
 ### Part 9: Reference
 29. [Common Mistakes and How to Avoid Them](#common-mistakes-and-how-to-avoid-them)
 30. [Troubleshooting Guide](#troubleshooting-guide)
 31. [FAQ - Frequently Asked Questions](#faq---frequently-asked-questions)
 32. [Quick Reference Cheat Sheet](#quick-reference-cheat-sheet)
+33. [Retirements and Deadlines](#retirements-and-deadlines)
+34. [Learning Path Progression](#learning-path-progression)
+35. [Certification Exams](#certification-exams)
+36. [Important Disclaimer](#important-disclaimer)
 
 ---
 
@@ -68,9 +97,9 @@ Before diving in, let's define the key terms you'll encounter. Bookmark this sec
 | **Power BI Desktop** | Free Windows application where you build reports |
 | **Power BI Service** | Website (app.powerbi.com) where you share reports |
 | **Report** | A collection of visualizations on one or more pages |
-| **Dashboard** | A single-page summary with tiles from multiple reports |
-| **Dataset** | Your data loaded into Power BI's memory |
-| **Semantic Model** | New name for Dataset (same thing!) |
+| **Dashboard** | A single-page summary in the Service, with tiles pinned from one or more reports |
+| **Semantic Model** | Your tables, relationships, and measures - what reports query |
+| **Dataset** | The old name for a semantic model ([renamed by Microsoft](https://learn.microsoft.com/en-us/power-bi/connect-data/service-datasets-rename)); older screens, APIs, and articles may still use it |
 | **Workspace** | A folder in Power BI Service for organizing content |
 | **DAX** | Data Analysis Expressions - the formula language |
 | **M / Power Query** | The data transformation language |
@@ -79,23 +108,27 @@ Before diving in, let's define the key terms you'll encounter. Bookmark this sec
 | **Dimension Table** | Contains descriptive data (Products, Customers, Dates) |
 | **Fact Table** | Contains numbers to analyze (Sales, Orders, Transactions) |
 | **Star Schema** | Best practice data model design |
-| **Cardinality** | How rows relate between tables (1:Many, Many:1) |
+| **Cardinality** | For relationships: how rows relate between tables (1:Many, Many:1). For a column: how many distinct values it holds |
 | **Filter Context** | What filters are active when a calculation runs |
 | **Row Context** | The current row being evaluated |
 | **Slicer** | Visual filter that users can interact with |
-| **DirectQuery** | Live connection to data source (not loaded into memory) |
-| **Import Mode** | Data loaded into Power BI's memory |
+| **DirectQuery** | Data stays in the source; each visual sends queries to it |
+| **Import Mode** | Data loaded into Power BI's memory; it is only as current as the last refresh |
+| **Direct Lake** | Fabric mode that reads OneLake tables directly, without a separate import (needs Fabric capacity) |
 | **Gateway** | Software that connects cloud service to on-premises data |
 | **RLS** | Row-Level Security - restricts data by user |
 | **Query Folding** | When transformations are pushed to the data source |
 | **Aggregation** | Combining data (SUM, COUNT, AVERAGE, etc.) |
+| **Visual Calculation** | A DAX formula that lives on one visual ([more](docs/newer-dax-features.md#visual-calculations)) |
+| **UDF** | User-defined function: a named DAX formula you can reuse in many measures ([more](docs/newer-dax-features.md#user-defined-functions-udfs)) |
+| **PBIP / TMDL** | A report saved as a folder of text files / the text format for the model ([more](docs/pbip-tmdl-git.md)) |
 | **Hierarchy** | Levels of data (Year > Quarter > Month > Day) |
 | **Drill-down** | Navigate through hierarchy levels |
 | **Drill-through** | Navigate to a detail page |
 | **Bookmark** | Saved state of a report page |
 | **Tooltip** | Information shown when hovering over data |
 | **Canvas** | The design area where you place visuals |
-| **Well** | Drop zones in visualization pane (Axis, Values, Legend) |
+| **Well** | Drop zones in the Visualizations pane (X-axis, Y-axis, Values, Legend) |
 | **Refresh** | Reloading data from source |
 | **Incremental Refresh** | Only refreshing new/changed data |
 
@@ -103,7 +136,7 @@ Before diving in, let's define the key terms you'll encounter. Bookmark this sec
 
 ## What is Power BI?
 
-**Power BI** is Microsoft's business intelligence tool that transforms your raw data into beautiful, interactive reports and dashboards. Think of it as Excel on steroids - but way more powerful and easier to share.
+**Power BI** is Microsoft's business intelligence tool that transforms your raw data into beautiful, interactive reports and dashboards. It uses the same Power Query and data-model ideas as Excel, but is built for larger data, reusable measures, and sharing.
 
 ### Power BI Family
 
@@ -116,55 +149,54 @@ Before diving in, let's define the key terms you'll encounter. Bookmark this sec
 
 ### Why Use Power BI?
 
-✅ **Free to download** - Power BI Desktop costs $0  
+✅ **Free to download** - Power BI Desktop costs $0 (sharing usually needs a paid license - see [Licensing](#licensing))  
 ✅ **Connects to 100+ data sources** - Excel, SQL, Web, APIs, and more  
-✅ **No coding required** - Drag and drop interface  
-✅ **Real-time dashboards** - Data updates automatically  
+✅ **No coding required to start** - Drag and drop interface (DAX and M come later)  
+✅ **Automatic updates** - Imported data updates on each scheduled refresh; DirectQuery reads the source when visuals load  
 ✅ **Beautiful visualizations** - Professional charts in seconds  
 ✅ **Share anywhere** - Web, mobile, embedded in apps  
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Step 1: Download Power BI Desktop
 
 **Click-by-Click Instructions:**
-1. Open your web browser
-2. Go to [powerbi.microsoft.com](https://powerbi.microsoft.com)
-3. Click **"Download free"** button
-4. Click **"Download"** under Power BI Desktop
-5. Run the installer (.exe file)
-6. Follow the installation wizard (Next → Next → Install)
-7. Launch Power BI Desktop
+1. Check that you have a Windows PC (there is no Mac version)
+2. Choose one source:
+   - **Microsoft Store**: search for "Power BI Desktop" and click **Install**. It updates itself and does not need administrator rights
+   - **[Microsoft Download Center](https://www.microsoft.com/en-us/download/details.aspx?id=58494)**: download and run `PBIDesktopSetup_x64.exe`. This needs administrator rights, and you update it yourself
+3. Launch Power BI Desktop
+
+More detail: [Get Power BI Desktop](https://learn.microsoft.com/en-us/power-bi/fundamentals/desktop-get-the-desktop). Microsoft updates Desktop about monthly, so some button names and positions in this guide may differ slightly from your version.
 
 ### Step 2: Understanding the Interface
 
 ```
-┌─────────────────────────────────────────────────────────────────────┐
-│  File  Home  Insert  Modeling  View  Optimize  Help                │
-├──────────┬─────────────────────────────────────────────┬────────────┤
-│          │                                              │            │
-│  FIELDS  │              REPORT CANVAS                   │   FILTERS  │
-│  PANE    │                                              │   PANE     │
-│          │   (Where your visualizations go)             │            │
-│  List of │                                              │            │
-│  tables  │                                              │            │
-│  and     │                                              │            │
-│  columns │                                              │            │
-│          │                                              │            │
-├──────────┴─────────────────────────────────────────────┴────────────┤
-│  Report View  │  Table View  │  Model View                          │
-└─────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────────────────────────────────────────────────┐
+│  File  Home  Insert  Modeling  View  Optimize  Help                       │
+├────────┬──────────────────────────┬─────────┬────────────────┬────────────┤
+│ Report │                          │         │                │            │
+│ Table  │      REPORT CANVAS       │ FILTERS │ VISUALIZATIONS │ DATA       │
+│ Model  │                          │ PANE    │ PANE           │ PANE       │
+│ DAX    │ (Where your visuals go)  │         │ (pick a chart  │ (tables,   │
+│ query  │                          │         │ and fill its   │ columns,   │
+│ TMDL   │                          │         │ wells)         │ measures)  │
+├────────┴──────────────────────────┴─────────┴────────────────┴────────────┤
+│  Page tabs                                                                │
+└───────────────────────────────────────────────────────────────────────────┘
 ```
 
-**Three Views Explained:**
+**The Views (icons on the left edge):**
 
 | View | Icon | Purpose |
 |------|------|---------|
 | **Report View** | Chart icon | Create visualizations and reports |
 | **Table View** | Grid icon | View and inspect your data in table format |
 | **Model View** | Diagram icon | See and manage relationships between tables |
+| **[DAX query view](https://learn.microsoft.com/en-us/power-bi/transform-model/dax-query-view)** | DAX icon | Write and run DAX queries to test measures |
+| **[TMDL view](https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-tmdl-view)** | TMDL icon | Script model changes as code (advanced) |
 
 ---
 
@@ -182,7 +214,7 @@ You're a sales analyst at a company. You have an Excel file with sales data and 
 
 ### Step 1: Prepare Your Data
 
-Create an Excel file called `SalesData.xlsx` with this data (or download sample data):
+Create an Excel file called `SalesData.xlsx` with this data (made-up numbers; add your own extra rows):
 
 **Sales Sheet:**
 ```
@@ -192,7 +224,7 @@ Create an Excel file called `SalesData.xlsx` with this data (or download sample 
 | 1002    | 2024-01-06 | Mouse        | West   | 5        | 29        | Jane Doe     |
 | 1003    | 2024-01-07 | Keyboard     | East   | 3        | 79        | Bob Johnson  |
 | 1004    | 2024-01-10 | Monitor      | South  | 1        | 399       | Alice Brown  |
-| 1005    | 2024-01-12 | Laptop       | North  | 1        | 999       | Charlie Wilson|
+| 1005    | 2024-01-12 | Laptop       | North  | 1        | 999       | Charlie Wilson |
 | 1006    | 2024-01-15 | Headphones   | East   | 4        | 149       | Diana Lee    |
 | 1007    | 2024-01-18 | Mouse        | South  | 10       | 29        | Eva Martinez |
 | 1008    | 2024-01-20 | Laptop       | West   | 3        | 999       | Frank Garcia |
@@ -210,6 +242,7 @@ Create an Excel file called `SalesData.xlsx` with this data (or download sample 
 4. In the Navigator:
    - Check the box next to your table (likely named "Table1" or "Sales")
    - Click **Transform Data** (not Load!)
+5. In Power Query, look at **Query Settings** > **Name**. If it says something like `Table1`, rename it to `Sales` - every formula below uses that name
 
 ### Step 3: Transform Your Data in Power Query
 
@@ -224,13 +257,15 @@ Create an Excel file called `SalesData.xlsx` with this data (or download sample 
 1. Click on `Date` column header
 2. Change type to **Date**
 3. Click on `Revenue` column header
-4. Change type to **Decimal Number**
+4. Change type to **Fixed decimal number** (the right type for money)
 
 **Click Home > Close & Apply**
 
+**Tie it out:** Compare the row count and the total of `Revenue` with the Excel file before you build anything. Do the same after every refresh that matters.
+
 ### Step 4: Create a Date Table
 
-Every good report needs a Date table. This enables time intelligence.
+If your report compares periods, build a Date table. Time intelligence functions need one with every date in the range and no gaps.
 
 **Click-by-Click:**
 1. Click **Modeling** tab
@@ -240,7 +275,11 @@ Every good report needs a Date table. This enables time intelligence.
 ```dax
 DateTable =
 ADDCOLUMNS(
-    CALENDAR(DATE(2024,1,1), DATE(2024,12,31)),
+    // Full calendar years that cover every sale
+    CALENDAR(
+        DATE(YEAR(MIN(Sales[Date])), 1, 1),
+        DATE(YEAR(MAX(Sales[Date])), 12, 31)
+    ),
     "Year", YEAR([Date]),
     "Month Number", MONTH([Date]),
     "Month Name", FORMAT([Date], "MMMM"),
@@ -253,23 +292,25 @@ ADDCOLUMNS(
 4. Press **Enter**
 
 **Mark as Date Table:**
-1. Click on **DateTable** in Fields pane
+1. Click on **DateTable** in the Data pane
 2. Click **Table Tools** > **Mark as date table**
 3. Select the **Date** column
 4. Click **OK**
+
+**Sort months correctly:** Click the **Month Name** column, then **Column Tools** > **Sort by column** > **Month Number**. Without this, months sort alphabetically (April, August, December...).
 
 ### Step 5: Create Relationships
 
 **Click-by-Click:**
 1. Click **Model View** (diagram icon on left)
 2. Drag `Date` from **DateTable** to `Date` in **Sales** table
-3. A line appears connecting them - relationship created!
+3. A line appears connecting them, with **1** at DateTable and **\*** at Sales - relationship created!
 
 ### Step 6: Create Your First Measures
 
 **Click-by-Click:**
 1. Click **Report View** (chart icon)
-2. Right-click on **Sales** table in Fields pane
+2. Right-click on **Sales** table in the Data pane
 3. Click **New measure**
 4. Type: `Total Revenue = SUM(Sales[Revenue])`
 5. Press **Enter**
@@ -278,9 +319,10 @@ Create more measures:
 ```dax
 Total Quantity = SUM(Sales[Quantity])
 
-Average Order Value = DIVIDE([Total Revenue], COUNTROWS(Sales), 0)
+// Counts each order once, even if an order has several rows
+Order Count = DISTINCTCOUNT(Sales[OrderID])
 
-Order Count = COUNTROWS(Sales)
+Average Order Value = DIVIDE([Total Revenue], [Order Count])
 ```
 
 ### Step 7: Build Your Visualizations
@@ -290,6 +332,7 @@ Order Count = COUNTROWS(Sales)
 2. Click **Card** visual in Visualizations pane
 3. Drag **Total Revenue** measure to the card
 4. Resize and position in top-left corner
+5. Repeat with **Order Count** for a second card
 
 **Bar Chart - Sales by Region:**
 1. Click on blank canvas area
@@ -303,8 +346,7 @@ Order Count = COUNTROWS(Sales)
 2. Click **Line Chart**
 3. Drag **Date** from **DateTable** to **X-axis**
 4. Drag **Total Revenue** to **Y-axis**
-5. In X-axis well, click dropdown on Date hierarchy
-6. Select **Date** (not hierarchy) for daily view
+5. If the X-axis well shows a **Date Hierarchy**, click its dropdown and select **Date** for a daily view
 
 **Table - Top Products:**
 1. Click on blank canvas area
@@ -355,9 +397,11 @@ Order Count = COUNTROWS(Sales)
 
 1. Press **Ctrl+S** to save as `SalesDashboard.pbix`
 2. Click **Home** > **Publish**
-3. Sign in with your work account
-4. Select a workspace
+3. Sign in with your work or school account
+4. Select a workspace. With a free license you can only publish to **My workspace**; other workspaces need Pro or Premium Per User
 5. Click **Select**
+
+**Before you publish real data:** the imported data goes to the cloud with the report. Check that your organization allows it, that the workspace members should see it, and that you removed columns nobody needs (tax IDs, bank details, pay rates).
 
 **Congratulations!** You've built your first complete Power BI report!
 
@@ -449,8 +493,12 @@ Tables selected: [✓] DimProduct  [✓] DimCustomer  [✓] FactSales
 ```
 URL: https://api.exchangerate-api.com/v4/latest/USD
 Result: JSON data with exchange rates
-Transform: Expand the "rates" record to get individual currencies
+Transform: Convert the "rates" record to a table to get one row per currency
 ```
+
+This is a third-party service: check its terms, its rate source, and its limits, and do not book entries from it without checking the rates against the source your accounting policy names.
+
+**⚠️ Never put an API key or password in the URL or in M code.** Anyone who can open the .pbix can read it. Use the credential prompt instead.
 
 ---
 
@@ -460,7 +508,7 @@ Transform: Expand the "rates" record to get individual currencies
 1. Click **Home** → **Get Data** → **More...**
 2. Search for "SharePoint"
 3. Choose **SharePoint Online List** or **SharePoint Folder**
-4. Enter SharePoint site URL: `https://yourcompany.sharepoint.com/sites/YourSite`
+4. Enter the SharePoint **site** URL, not a link to a file or folder: `https://yourcompany.sharepoint.com/sites/YourSite`
 5. Click **OK**
 6. Sign in with Microsoft account
 7. Select lists or files
@@ -544,6 +592,7 @@ Or select multiple columns:
 | ABC | Text | "Hello World" |
 | 123 | Whole Number | 42 |
 | 1.2 | Decimal Number | 3.14159 |
+| $ | Fixed Decimal Number (use for money; keeps 4 decimal places) | 1,249.99 |
 | 📅 | Date | 1/15/2024 |
 | 🕐 | Date/Time | 1/15/2024 2:30 PM |
 | ✓/✗ | True/False | TRUE |
@@ -563,14 +612,18 @@ Or select multiple columns:
 
 **Real Example - Remove Blank Rows:**
 1. Click dropdown on ID column
-2. Uncheck **(blank)**
+2. Uncheck **(null)** and, for text columns, **(blank)**
 3. Click **OK**
 
 **Real Example - Keep Only 2024 Data:**
 1. Click dropdown on Date column
-2. Click **Date Filters** → **After...**
-3. Enter: 12/31/2023
+2. Click **Date Filters** → **Custom Filter...**
+3. Set: **is after or equal to** 1/1/2024 **And** **is before** 1/1/2025
 4. Click **OK**
+
+("After 12/31/2023" alone would also keep 2025 and later.)
+
+**⚠️ Watch the checkbox list:** it is built from a sample of rows, and unchecking or checking values hard-codes them. A new value next month may be kept or dropped without warning. Prefer a rule such as "does not equal" and re-check totals.
 
 ---
 
@@ -606,7 +659,7 @@ After:  "John" | "Smith"
 **Real Example:**
 ```
 Before: "123" | "Main St" | "New York"
-After:  "123 Main St, New York"
+After:  "123 Main St New York"   (Space separator; one separator is used throughout)
 ```
 
 ---
@@ -620,7 +673,10 @@ After:  "123 Main St, New York"
 2. Click **Transform** → **Replace Values**
 3. Value to find: `NY`
 4. Replace with: `New York`
-5. Click **OK**
+5. Open **Advanced options** and tick **Match entire cell contents**
+6. Click **OK**
+
+**⚠️ Common Mistake:** Without step 5, text columns replace *part* of a value too: `NYC` becomes `New YorkC`.
 
 ---
 
@@ -631,7 +687,8 @@ After:  "123 Main St, New York"
 **Click-by-Click:**
 1. Click **Add Column** → **Custom Column**
 2. Name your column
-3. Enter formula
+3. Enter formula (the box already supplies the `=`)
+4. Set the new column's data type - custom columns start as "Any"
 
 **Real Examples:**
 
@@ -649,6 +706,8 @@ After:  "123 Main St, New York"
 ```m
 = if [Sales] > 10000 then "High" else if [Sales] > 5000 then "Medium" else "Low"
 ```
+
+**⚠️ Nulls:** In M, `null` in arithmetic or `&` gives `null`, and `if` fails with an error when the test is `null`. Replace nulls first, or write `([Sales] ?? 0)` if zero is the right meaning.
 
 ---
 
@@ -673,6 +732,8 @@ Widget  | Mar   | 200
 1. Select columns to unpivot (Jan, Feb, Mar)
 2. Click **Transform** → **Unpivot Columns**
 
+**Tip:** If new months will be added later, select `Product` instead and use **Unpivot Other Columns**, so new columns are picked up.
+
 ---
 
 #### 9. Group By
@@ -691,7 +752,7 @@ Widget  | Mar   | 200
 ```
 Group by: [Region]
 New column: TotalSales = Sum of [Sales]
-New column: OrderCount = Count of [OrderID]
+New column: OrderCount = Count Rows (add it with the Advanced option)
 ```
 
 ---
@@ -717,6 +778,8 @@ New column: OrderCount = Count of [OrderID]
 4. Click **OK**
 5. Expand the new column to see merged data
 
+**⚠️ Common Mistake:** If the second table has duplicate keys, matching rows are repeated and your totals are overstated. Remove duplicates from the lookup table first, and compare row count and total before and after the merge.
+
 ---
 
 #### 11. Append Queries
@@ -736,6 +799,8 @@ Table2: February Sales (1200 rows)
 Result: All Sales (2200 rows)
 ```
 
+Columns are matched by name. If one table says `Amount` and the other `Amt`, you get two half-empty columns.
+
 ---
 
 ### Power Query M Language Basics
@@ -743,7 +808,7 @@ Result: All Sales (2200 rows)
 Every step you do creates M code behind the scenes.
 
 **View M Code:**
-1. Click **View** → **Advanced Editor**
+1. Click **Home** or **View** → **Advanced Editor**
 
 **Basic M Syntax:**
 ```m
@@ -763,8 +828,9 @@ let
         {"Date", type date}
     }),
     
-    // Step 5: Filter rows
-    #"Filtered Rows" = Table.SelectRows(#"Changed Type", each [Sales] > 0)
+    // Step 5: Remove empty rows
+    // (Do not use [Sales] > 0 here: it would also drop returns and credit memos)
+    #"Filtered Rows" = Table.SelectRows(#"Changed Type", each [Sales] <> null)
 in
     #"Filtered Rows"
 ```
@@ -774,10 +840,13 @@ in
 |----------|--------------|---------|
 | `Text.Upper` | Convert to uppercase | `Text.Upper("hello")` → "HELLO" |
 | `Text.Lower` | Convert to lowercase | `Text.Lower("HELLO")` → "hello" |
-| `Text.Trim` | Remove extra spaces | `Text.Trim(" hello ")` → "hello" |
+| `Text.Trim` | Remove leading and trailing spaces (not doubled spaces inside) | `Text.Trim(" hello ")` → "hello" |
+| `Text.Proper` | Capitalize each word | `Text.Proper("jane doe")` → "Jane Doe" |
 | `Date.Year` | Extract year | `Date.Year(#date(2024,1,15))` → 2024 |
 | `Date.Month` | Extract month | `Date.Month(#date(2024,1,15))` → 1 |
 | `Number.Round` | Round number | `Number.Round(3.7)` → 4 |
+
+**⚠️ Rounding money:** `Number.Round` sends exact halves to the nearest **even** number by default, so `Number.Round(2.5)` gives 2, while Excel's ROUND gives 3. For the usual accounting result use `Number.Round([Amount], 2, RoundingMode.AwayFromZero)`. Source: [Number.Round](https://learn.microsoft.com/en-us/powerquery-m/number-round).
 
 ---
 
@@ -792,7 +861,7 @@ in
 
 ## Query Folding - The Secret to Performance
 
-Query folding is one of the most important concepts for Power BI performance. It's the difference between a refresh that takes 30 seconds vs 30 minutes.
+Query folding is one of the most important concepts for Power BI performance. On large database tables it can cut refresh time dramatically, because far fewer rows leave the source.
 
 ### What is Query Folding?
 
@@ -826,7 +895,10 @@ WITH Query Folding:
 1. In Power Query Editor, right-click on any step
 2. Look for **"View Native Query"**
    - If **enabled** (clickable) = Query is folding
-   - If **grayed out** = Query is NOT folding
+   - If **grayed out** on a source that normally offers it (such as SQL Server) = That step has probably stopped folding
+   - Some connectors never offer this option, so its absence alone proves nothing
+
+In Power Query Online (dataflows), use the [folding indicators](https://learn.microsoft.com/en-us/power-query/step-folding-indicators) beside each step. More on checking: [Query folding examples](https://learn.microsoft.com/en-us/power-query/query-folding-examples).
 
 ### Steps That Usually Fold
 
@@ -838,22 +910,25 @@ These transformations typically support query folding:
 | Filter rows | Yes | `WHERE condition` |
 | Sort | Yes | `ORDER BY` |
 | Group by | Yes | `GROUP BY` |
-| Merge (Join) | Yes | `JOIN` |
-| Change type | Yes | `CAST()` |
+| Merge (Join) | Usually, if both tables come from the same source | `JOIN` |
+| Append | Usually, if both tables come from the same source | `UNION ALL` |
+| Change type | Often, depends on the types | `CAST()` |
+| Simple custom or merged columns | Often | `[Qty] * [Price]`, `CONCAT` |
+| Pivot/Unpivot | Often, depends on the connector | `PIVOT`, `UNPIVOT` |
 | Rename columns | Yes | `AS alias` |
 | Top N rows | Yes | `TOP N` |
 
 ### Steps That Break Folding
 
-These transformations usually BREAK query folding:
+Folding depends on the connector and the order of steps, so always check your own query. These commonly BREAK folding:
 
 | Transformation | Why It Breaks |
 |----------------|---------------|
-| Add Index column | No SQL equivalent |
-| Merge columns | Complex text operations |
-| Pivot/Unpivot | Often too complex |
-| Custom columns (complex) | M functions have no SQL equivalent |
-| Replace errors | No SQL equivalent |
+| Add Index column | Power Query numbers the rows itself |
+| Merge or append across different sources | No single source can run the whole query |
+| Custom columns (complex) | Some M functions have no source equivalent |
+| Replace errors | Handled in Power Query |
+| Steps after a hand-written SQL statement | Not folded unless folding is [explicitly enabled](https://learn.microsoft.com/en-us/power-query/native-query-folding) |
 | Import from Excel/CSV | Not a database - no query to fold to |
 
 ### Best Practices for Query Folding
@@ -900,7 +975,7 @@ This entire query runs on SQL Server - Power BI only receives the filtered resul
 
 ### When You Can't Fold
 
-For sources like Excel, CSV, or web - query folding isn't possible. In these cases:
+For flat files (Excel, CSV) and ordinary web pages - query folding isn't possible. (OData feeds can fold.) In these cases:
 - Filter data at the source if possible
 - Load only necessary columns
 - Consider moving data to a database for large datasets
@@ -966,9 +1041,11 @@ Data modeling is how you structure your data for optimal performance and analysi
 
 **Why hide?** Cleaner field list, hide keys and technical columns users don't need
 
+**⚠️ Hiding is not security.** Hidden columns are still in the model, and people with build access or the file can query them. Remove sensitive columns, or use [row-level](#row-level-security-rls) or object-level security.
+
 ---
 
-## 🔗 Relationships
+## Relationships
 
 Relationships connect your tables so data flows correctly in your reports.
 
@@ -979,7 +1056,7 @@ Relationships connect your tables so data flows correctly in your reports.
 2. Drag a field from one table to matching field in another
 
 **Method 2: Manage Relationships**
-1. Click **Home** → **Manage Relationships**
+1. Click **Modeling** → **Manage relationships**
 2. Click **New**
 3. Select tables and matching columns
 4. Configure settings
@@ -998,7 +1075,7 @@ Relationships connect your tables so data flows correctly in your reports.
 **Cross-Filter Direction:**
 | Setting | How Filters Flow |
 |---------|------------------|
-| **Single** | Filter flows one direction only |
+| **Single** | Filter flows one direction only, normally from the dimension (1) to the fact (*) |
 | **Both** | Filter flows both directions (use carefully!) |
 
 **⚠️ Common Mistakes:**
@@ -1020,6 +1097,7 @@ Every good Power BI model needs a Date table for time intelligence.
 ```dax
 DateTable = 
 ADDCOLUMNS(
+    // Change the years so they cover ALL dates in your data
     CALENDAR(DATE(2020,1,1), DATE(2030,12,31)),
     "Year", YEAR([Date]),
     "Month", MONTH([Date]),
@@ -1034,10 +1112,12 @@ ADDCOLUMNS(
 4. Press Enter
 
 **Mark as Date Table:**
-1. Click on DateTable in Fields pane
+1. Click on DateTable in the Data pane
 2. Click **Table Tools** → **Mark as date table**
 3. Select the Date column
 4. Click **OK**
+
+Then select **MonthName** and set **Column Tools** → **Sort by column** → **Month**. Transactions dated outside the table land in a (Blank) period and drop out of time intelligence, so check for them.
 
 ---
 
@@ -1048,16 +1128,16 @@ DAX (Data Analysis Expressions) is the formula language of Power BI. It's what m
 ### DAX Basics
 
 #### Syntax Rules
-- Column references: `TableName[ColumnName]` or just `[ColumnName]`
+- Column references: `TableName[ColumnName]` (always include the table name, so readers can tell columns from measures)
 - Measure references: `[MeasureName]`
 - Text values: `"text in quotes"`
 - Numbers: Just type them `100`, `3.14`
-- Dates: `DATE(2024, 1, 15)` or `"1/15/2024"`
+- Dates: `DATE(2024, 1, 15)` or `dt"2024-01-15"` (avoid text such as `"1/2/2024"`: it can be read as January 2 or February 1 depending on locale)
 
 #### Creating Your First Measure
 
 **Click-by-Click:**
-1. Click on a table in Fields pane
+1. Click on a table in the Data pane
 2. Click **Home** → **New Measure**
 3. Type your formula in the formula bar
 4. Press Enter
@@ -1099,6 +1179,8 @@ Highest Sale = MAX(Sales[Amount])
 ```dax
 CALCULATE(expression, filter1, filter2, ...)
 ```
+
+A simple filter such as `Products[Category] = "Electronics"` **replaces** any filter already on that column. To combine with the existing filter instead, wrap it: `KEEPFILTERS(Products[Category] = "Electronics")`.
 
 **Real Examples:**
 
@@ -1145,7 +1227,8 @@ Sales by Category Only = CALCULATE(
     ALLEXCEPT(Sales, Products[Category])
 )
 
-// REMOVEFILTERS - Clearer way to remove filters (same as ALL)
+// REMOVEFILTERS - Clearer name for ALL when used inside CALCULATE
+// Empty brackets remove every filter in the model, including dates
 Total Sales No Filter = CALCULATE(
     SUM(Sales[Amount]),
     REMOVEFILTERS()
@@ -1179,10 +1262,12 @@ YoY Growth =
 VAR CurrentYear = SUM(Sales[Amount])
 VAR PreviousYear = CALCULATE(SUM(Sales[Amount]), SAMEPERIODLASTYEAR(DateTable[Date]))
 RETURN
-DIVIDE(CurrentYear - PreviousYear, PreviousYear, 0)
-
-// YoY Growth %
-YoY Growth % = [YoY Growth] * 100
+DIVIDE(CurrentYear - PreviousYear, PreviousYear)
+// Format this measure as Percentage (Measure tools). Do not multiply by 100.
+// No prior year = blank, not a misleading 0%.
+// If the prior year can be negative (net income), the % is not meaningful.
+// Partway through a year, a Year slicer compares months to date with the
+// FULL prior year. Select only closed months.
 
 // Previous Month
 PM Sales = CALCULATE(
@@ -1196,11 +1281,16 @@ Rolling 12M Sales = CALCULATE(
     DATESINPERIOD(DateTable[Date], MAX(DateTable[Date]), -12, MONTH)
 )
 
-// Moving Average (3 months)
-3M Moving Avg = AVERAGEX(
-    DATESINPERIOD(DateTable[Date], MAX(DateTable[Date]), -3, MONTH),
-    CALCULATE(SUM(Sales[Amount]))
+// Moving Average of the last 3 monthly totals
+// (iterate months, not dates - iterating dates averages DAILY sales)
+3M Moving Avg = CALCULATE(
+    AVERAGEX(
+        VALUES(DateTable[YearMonth]),
+        CALCULATE(SUM(Sales[Amount]))
+    ),
+    DATESINPERIOD(DateTable[Date], MAX(DateTable[Date]), -3, MONTH)
 )
+// Months with no sales are skipped, not counted as zero
 ```
 
 ---
@@ -1219,7 +1309,7 @@ IF([Total Sales] > 100000, "Excellent",
     )
 )
 
-// SWITCH - Cleaner than nested IFs
+// SWITCH - Same result, cleaner than nested IFs (use one or the other)
 Sales Category = SWITCH(TRUE(),
     [Total Sales] > 100000, "Excellent",
     [Total Sales] > 50000, "Good",
@@ -1227,17 +1317,25 @@ Sales Category = SWITCH(TRUE(),
     "Poor"
 )
 
-// AND / OR
+// AND across tables - separate filters are combined with AND
+// (one true/false filter cannot mix columns from two tables)
 Complex Filter = CALCULATE(
     SUM(Sales[Amount]),
-    AND(
-        Products[Category] = "Electronics",
-        Customers[Region] = "East"
-    )
+    Products[Category] = "Electronics",
+    Customers[Region] = "East"
 )
 
-// IFERROR - Handle errors gracefully
-Safe Division = IFERROR(DIVIDE([Numerator], [Denominator]), 0)
+// OR on one column
+East or West = CALCULATE(
+    SUM(Sales[Amount]),
+    Customers[Region] IN { "East", "West" }
+)
+
+// DIVIDE - Safe division; returns blank (not an error) when dividing by zero
+Safe Division = DIVIDE([Numerator], [Denominator])
+
+// Third argument = what to show instead of blank. Use 0 only if 0 is true
+Safe Division Zero = DIVIDE([Numerator], [Denominator], 0)
 
 // ISBLANK - Check for blanks
 Has Value = IF(ISBLANK([Total Sales]), "No Data", "Has Data")
@@ -1247,9 +1345,11 @@ Has Value = IF(ISBLANK([Total Sales]), "No Data", "Has Data")
 
 #### Text Functions
 
+These are **calculated columns** (they read the current row). They will not work as measures as written.
+
 ```dax
 // CONCATENATE / & operator
-Full Name = [FirstName] & " " & [LastName]
+Full Name = Customers[FirstName] & " " & Customers[LastName]
 
 // LEFT, RIGHT, MID
 First 3 Chars = LEFT(Products[ProductCode], 3)
@@ -1259,10 +1359,9 @@ Middle Chars = MID(Products[ProductCode], 2, 4)
 // LEN - Length of text
 Code Length = LEN(Products[ProductCode])
 
-// UPPER, LOWER, PROPER
+// UPPER, LOWER (DAX has no PROPER; use Text.Proper in Power Query)
 Upper Name = UPPER(Customers[CustomerName])
 Lower Name = LOWER(Customers[CustomerName])
-Proper Name = PROPER(Customers[CustomerName])
 
 // TRIM - Remove extra spaces
 Clean Name = TRIM(Customers[CustomerName])
@@ -1270,7 +1369,7 @@ Clean Name = TRIM(Customers[CustomerName])
 // SUBSTITUTE - Replace text
 Clean Phone = SUBSTITUTE(Customers[Phone], "-", "")
 
-// FORMAT - Format dates/numbers as text
+// FORMAT - Format dates/numbers as TEXT (the result cannot be summed)
 Month Name = FORMAT(DateTable[Date], "MMMM")
 Year = FORMAT(DateTable[Date], "YYYY")
 ```
@@ -1280,12 +1379,12 @@ Year = FORMAT(DateTable[Date], "YYYY")
 #### Table Functions
 
 ```dax
-// SUMMARIZE - Group and aggregate
-SalesSummary = SUMMARIZE(
-    Sales,
-    Products[Category],
-    "Total", SUM(Sales[Amount]),
-    "Count", COUNTROWS(Sales)
+// SUMMARIZE to group, ADDCOLUMNS to aggregate
+// (avoid adding the totals inside SUMMARIZE itself)
+SalesSummary = ADDCOLUMNS(
+    SUMMARIZE(Sales, Products[Category]),
+    "Total", CALCULATE(SUM(Sales[Amount])),
+    "Count", CALCULATE(COUNTROWS(Sales))
 )
 
 // ADDCOLUMNS - Add columns to a table
@@ -1297,10 +1396,11 @@ EnhancedProducts = ADDCOLUMNS(
 // DISTINCT - Get unique values
 UniqueCategories = DISTINCT(Products[Category])
 
-// VALUES - Similar to DISTINCT but handles blank
+// VALUES - Like DISTINCT, but also includes the blank row Power BI adds
+// when a fact row has no match in this dimension
 AllCategories = VALUES(Products[Category])
 
-// TOPN - Top N rows
+// TOPN - Top N rows (ties can return more than N)
 Top5Products = TOPN(5, Products, [Total Sales], DESC)
 ```
 
@@ -1309,6 +1409,8 @@ Top5Products = TOPN(5, Products, [Total Sales], DESC)
 ### Advanced DAX Patterns
 
 #### Running Total
+
+This runs from the first date in the data (like a balance), ignoring any year slicer's start date. For a total that restarts each year, use `TOTALYTD`.
 
 ```dax
 Running Total = 
@@ -1337,7 +1439,15 @@ RANKX(
 #### Percentage of Total
 
 ```dax
-% of Total = 
+// Share of everything the user has selected (respects slicers)
+% of Selected Total = 
+DIVIDE(
+    SUM(Sales[Amount]),
+    CALCULATE(SUM(Sales[Amount]), ALLSELECTED())
+)
+
+// Share of ALL sales ever - ignores every slicer, including the year
+% of All Sales = 
 DIVIDE(
     SUM(Sales[Amount]),
     CALCULATE(SUM(Sales[Amount]), ALL(Sales))
@@ -1346,18 +1456,26 @@ DIVIDE(
 % of Category = 
 DIVIDE(
     SUM(Sales[Amount]),
-    CALCULATE(SUM(Sales[Amount]), ALLEXCEPT(Sales, Products[Category]))
+    CALCULATE(
+        SUM(Sales[Amount]),
+        REMOVEFILTERS(Products),      // drop the product filter...
+        VALUES(Products[Category])    // ...but keep its category
+    )
 )
+// Date and region filters still apply to both numbers.
+// ALLEXCEPT(Sales, Products[Category]) would drop the date filter from
+// the bottom number only and understate the percentage.
 ```
 
 #### Parent-Child Hierarchy
 
 ```dax
+// Both are calculated columns on the Employee table
 // PATH function for hierarchies
 Employee Path = PATH(Employee[EmployeeID], Employee[ManagerID])
 
 // Get level in hierarchy
-Hierarchy Level = PATHLENGTH([Employee Path])
+Hierarchy Level = PATHLENGTH(Employee[Employee Path])
 ```
 
 #### Dynamic Measure Selection
@@ -1374,6 +1492,8 @@ SWITCH(
 )
 ```
 
+**More patterns:** [Accounting and Finance Patterns](docs/accounting-finance-patterns.md) has a trial balance, a P&L with subtotals, and a WIP schedule, with sample data and expected results. [Newer DAX Features](docs/newer-dax-features.md) covers visual calculations and user-defined functions.
+
 ---
 
 ### Variables in DAX
@@ -1386,7 +1506,7 @@ VAR TotalSales = SUM(Sales[Amount])
 VAR TotalCost = SUM(Sales[Cost])
 VAR Profit = TotalSales - TotalCost
 RETURN
-DIVIDE(Profit, TotalSales, 0)
+DIVIDE(Profit, TotalSales)
 ```
 
 **Benefits:**
@@ -1409,8 +1529,8 @@ This is one of the most important concepts in Power BI!
 | **Aggregation** | Responds to filter context | Fixed value per row |
 | **Use in slicers** | ❌ No | ✅ Yes |
 | **Use in relationships** | ❌ No | ✅ Yes |
-| **Performance** | Generally better | Uses more memory |
-| **Created with** | DAX only | DAX or Power Query |
+| **Performance** | No model size cost; calculated when the visual loads | Uses more memory |
+| **Created with** | DAX | DAX (a Power Query custom column is often the better choice) |
 
 ### When to Use Each
 
@@ -1447,7 +1567,7 @@ Total Sales = SUM(Sales[Amount])
 **⚠️ Common Mistake:**
 ```dax
 // DON'T do this as a calculated column!
-Sales Total = SUM(Sales[Amount])  // This won't work as expected!
+Sales Total = SUM(Sales[Amount])  // Repeats the grand total on every row!
 ```
 
 ---
@@ -1461,10 +1581,10 @@ Sales Total = SUM(Sales[Amount])  // This won't work as expected!
 | **Comparison** | Bar, Column, Clustered | Comparing values across categories |
 | **Trend** | Line, Area | Showing change over time |
 | **Part-to-Whole** | Pie, Donut, Treemap | Showing proportions |
-| **Distribution** | Histogram, Box Plot | Showing data spread |
+| **Distribution** | Column chart on binned values; Histogram and Box Plot are add-in visuals from AppSource | Showing data spread |
 | **Relationship** | Scatter, Bubble | Showing correlations |
-| **Geographic** | Map, Filled Map, Shape Map | Location-based data |
-| **KPI** | Card, Multi-row Card, KPI | Single metrics |
+| **Geographic** | Azure Maps, Shape Map | Location-based data |
+| **KPI** | Card, KPI | Single metrics |
 | **Tables** | Table, Matrix | Detailed data views |
 | **Other** | Gauge, Waterfall, Funnel | Specific use cases |
 
@@ -1542,7 +1662,7 @@ Sales Total = SUM(Sales[Amount])  // This won't work as expected!
 
 **Real Example Matrix:**
 ```
-Rows: Product[Category]
+Rows: Products[Category]
 Columns: DateTable[Year]
 Values: [Total Sales]
 
@@ -1556,30 +1676,35 @@ Clothing    | $30,000 | $35,000 | $40,000
 
 ### Card and Multi-Row Card
 
-**Card** - Single big number
-1. Click **Card** icon
-2. Drag measure to **Fields**
+Since November 2025 one [Card visual](https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-card) does both jobs. The old Card and Multi-row Card are hidden from the pane, but existing ones keep working.
 
-**Multi-Row Card** - Multiple metrics
-1. Click **Multi-row Card** icon
-2. Drag multiple fields/measures to **Fields**
+**One big number**
+1. Click **Card** icon
+2. Drag one measure to the values well
+
+**Several metrics**
+1. Drag more measures to the same Card
 
 ---
 
 ### Maps
 
-**Map Visual - Click-by-Click:**
-1. Click **Map** icon
+**⚠️ Use Azure Maps for new reports.** Microsoft says the Bing-based **Map** and **Filled map** visuals are [scheduled for deprecation](https://learn.microsoft.com/en-us/azure/azure-maps/power-bi-visual-conversion). No date was published as of December 2026, and existing ones still work. Convert them with **Upgrade maps**. Azure Maps is not a substitute for viewers in China, Korea, or government clouds, and your admin must allow it.
+
+**Azure Maps - Click-by-Click:**
+1. Click **Azure Maps** icon
 2. Drag location field to **Location** (City, State, Country, or Lat/Long)
 3. Drag measure to **Size** (bubble size)
 4. Optional: Drag category to **Legend** (colors)
 
-**Filled Map:**
+**Colored regions (older Filled Map visual):**
 1. Click **Filled Map** icon
 2. Drag geographic field to **Location**
-3. Drag measure to **Color saturation**
+3. Color by value in the Format pane: **Fill colors** → **fx** (conditional formatting)
 
-**⚠️ Common Mistake:** Location data must be recognized by Bing Maps. Use full names ("New York" not "NY").
+**⚠️ Common Mistakes:**
+- Ambiguous places. Set each column's **Data category** (City, State, Country) and combine values where needed ("Springfield, Illinois"), or use latitude and longitude
+- Privacy. Map visuals send location values to an online mapping service. Do not map client or employee home addresses without approval
 
 ---
 
@@ -1726,8 +1851,8 @@ Reports may be viewed on phones. Consider:
 
 **Mobile Layout Best Practices:**
 
-1. **Enable Phone Layout:**
-   - View > Phone Layout
+1. **Set Up the Mobile Layout:**
+   - View > Mobile layout
    - Rearrange visuals for vertical scroll
 
 2. **Mobile Design Tips:**
@@ -1789,8 +1914,9 @@ Choose the right visual for your data:
 | What's the relationship? | Scatter plot |
 | Where? | Map |
 | What's the detail? | Table, Matrix |
-| What drives this? | Key Influencers |
-| How did we get here? | Decomposition Tree |
+| What is associated with this? | Key Influencers |
+| Which parts make up this number? | Decomposition Tree |
+| How did we get from A to B? | Waterfall |
 
 ### Common Design Mistakes
 
@@ -1798,7 +1924,7 @@ Choose the right visual for your data:
 
 | Mistake | Why It's Bad | Solution |
 |---------|-------------|----------|
-| Too many visuals | Overwhelming, slow | Limit to 8-10 per page |
+| Too many visuals | Overwhelming, slow | Aim for 8-10 or fewer per page |
 | Rainbow colors | Distracting, meaningless | Use purposeful colors |
 | 3D charts | Hard to read accurately | Use 2D versions |
 | Pie charts with many slices | Can't compare small values | Use bar chart instead |
@@ -1856,15 +1982,15 @@ Slicers are visual filters that users can interact with.
 
 ### Interactions Between Visuals
 
-By default, clicking one visual filters others. You can customize this.
+By default, clicking one visual filters or highlights the others, depending on the visual type. You can customize this.
 
 **Click-by-Click:**
 1. Select a visualization
 2. Click **Format** tab (in ribbon)
 3. Click **Edit interactions**
 4. For each other visual, choose:
-   - **Filter** (funnel icon) - Default
-   - **Highlight** (highlight icon)
+   - **Filter** (funnel icon) - Recalculates to the selection only
+   - **Highlight** (chart icon) - Dims the unselected part; not offered by every visual
    - **None** (circle with line)
 5. Click **Edit interactions** again to exit
 
@@ -1890,9 +2016,11 @@ Bookmarks save the current state of a report page - including filters, slicer se
 Right-click a bookmark to set:
 - **Data**: Include current filters/slicers
 - **Display**: Include visual show/hide states
-- **Current page**: Save only current page
-- **All visuals**: Include all visual properties
-- **Selected visuals**: Capture only selected visuals
+- **Current page**: Jump to the page where the bookmark was made
+- **All visuals**: Apply the bookmark to every visual on the page
+- **Selected visuals**: Apply it only to the visuals selected when you created or updated it
+
+Source: [Create report bookmarks](https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-bookmarks).
 
 ### Using Bookmarks for Navigation
 
@@ -1908,7 +2036,8 @@ Right-click a bookmark to set:
 2. Create "Profit View" bookmark (show profit chart)
 3. Add two buttons
 4. Link each button to respective bookmark
-5. Users click buttons to switch views!
+5. Turn off **Data** on both bookmarks, or switching views will also reset the user's slicers
+6. Users click buttons to switch views!
 
 ---
 
@@ -1921,7 +2050,7 @@ Drill-through lets users right-click on a data point and navigate to a detailed 
 **Click-by-Click:**
 1. Create a new page for details
 2. Name it (e.g., "Product Details")
-3. In Filters pane, find **Drill through** section
+3. With no visual selected, find the **Drill through** well in the Visualizations pane
 4. Drag the field to drill through by (e.g., `ProductName`)
 5. Build your detail visuals on this page
 
@@ -1942,7 +2071,7 @@ Drill-through lets users right-click on a data point and navigate to a detailed 
 | Feature | Drill-Down | Drill-Through |
 |---------|------------|---------------|
 | **What** | Explore hierarchy levels | Navigate to detail page |
-| **How** | Click +/- icons on visual | Right-click → Drill through |
+| **How** | Click the arrow icons on the visual (or +/- in a matrix) | Right-click → Drill through |
 | **Example** | Year → Quarter → Month | Click product → See product details page |
 
 ---
@@ -1950,49 +2079,45 @@ Drill-through lets users right-click on a data point and navigate to a detailed 
 ### Creating Hierarchies for Drill-Down
 
 **Click-by-Click:**
-1. In Fields pane, right-click a field (e.g., Year)
-2. Click **New hierarchy**
-3. Drag other fields INTO the hierarchy (Quarter, Month, Day)
+1. In the Data pane, right-click a field (e.g., Year)
+2. Click **Create hierarchy**
+3. Right-click the other fields (Quarter, Month, Day) and click **Add to hierarchy**, in order
 4. Use hierarchy in visual
 5. Use drill icons on visual to navigate levels
 
 **Drill Icons on Visuals:**
-- ⬇️ **Drill down** - Go one level deeper
-- ⬆️ **Drill up** - Go one level higher
-- ⊕ **Expand all** - Show next level for all data points
-- Down arrow: **Show next level** - Go to next level
+- Single down arrow: **Drill mode** - Turn on, then click a data point to open just that item
+- Up arrow: **Drill up** - Go one level higher
+- Double down arrow: **Go to the next level** - Replace this level with the next one for all points
+- Forked arrow: **Expand all down one level** - Show the next level under the current one
 
 ---
 
 ## AI Visuals and Smart Features
 
-Power BI includes powerful AI-driven visuals that can automatically find insights in your data. These are game-changers for analysis!
+Power BI includes visuals that look for patterns in your data. Treat what they find as leads to check, not conclusions: they show association, not cause, and generated text can be wrong or miss context.
 
 ### Q&A Visual - Ask Questions in Plain English
 
-The Q&A visual lets users type questions in natural language and get visualizations.
+**⚠️ Do not build new reports on Q&A.** Microsoft is retiring it in **February 2027** (the date was originally December 2026). That covers the Q&A visual, the dashboard question box, Q&A setup, and synonyms. After that, existing Q&A visuals show an error. Source: [Microsoft's retirement reminder](https://community.fabric.microsoft.com/blog/fbc_pbiupdatesblog/power-bi-qa-retirement-reminder-february-2027-timeline-update/5365841).
 
-**Creating a Q&A Visual:**
-1. Click **Q&A** visual in Visualizations pane
-2. A question box appears on your canvas
-3. Users can type questions like:
-   - "What were total sales last year?"
-   - "Show sales by region as a bar chart"
-   - "Which product had the highest revenue?"
+**What to do now:**
+1. Open each report and look for Q&A visuals and Q&A buttons
+2. Replace them with standard visuals, slicers, or [field parameters](#field-parameters)
+3. If people need to ask questions in plain English, look at Copilot (below)
+4. Tell users of dashboard Q&A before it disappears
 
-**Training Q&A:**
-1. Click the gear icon in Q&A visual
-2. Add **Synonyms** (e.g., "revenue" = "sales", "clients" = "customers")
-3. Define **Suggested questions** to help users
+**Copilot for Power BI** is Microsoft's recommended replacement. It is not free:
+- It needs a paid **Fabric F2 or larger** (or Premium P1 or larger) capacity. Free, trial, Pro-only, and Premium Per User-only workspaces do not qualify on their own. See [Copilot requirements](https://learn.microsoft.com/en-us/power-bi/create-reports/copilot-introduction)
+- An admin can set up a [Fabric Copilot capacity](https://learn.microsoft.com/en-us/fabric/enterprise/fabric-copilot-capacity) to serve users whose content sits in Pro or Premium Per User workspaces
 
 **Pro Tips:**
-- Q&A works better with good column names ("Total Sales" not "TS_001")
-- Add synonyms for your organization's terminology
-- Use Q&A to quickly build visuals, then convert to standard visual
+- Clear names help Copilot too ("Total Sales" not "TS_001")
+- Check every Copilot number against a measure you trust before you use it or send it on
 
 ### Key Influencers Visual
 
-Automatically discovers what factors influence a metric - perfect for finding the "why" behind your data.
+Ranks which factors are associated with a metric. It does not prove that a factor causes the result.
 
 **Creating Key Influencers Visual:**
 1. Click **Key Influencers** in Visualizations pane
@@ -2008,7 +2133,7 @@ Explain by:
 - Customer Service Calls
 - Account Age
 
-Result: "Customer is 3.5x more likely to churn when Contract Type is Month-to-Month"
+Result (illustrative): "Customer is 3.5x more likely to churn when Contract Type is Month-to-Month"
 ```
 
 **Two Tabs:**
@@ -2017,7 +2142,7 @@ Result: "Customer is 3.5x more likely to churn when Contract Type is Month-to-Mo
 
 ### Decomposition Tree
 
-Drill into your data across multiple dimensions to find root causes.
+Break a number down across several dimensions to see where it comes from.
 
 **Creating Decomposition Tree:**
 1. Click **Decomposition Tree** in Visualizations pane
@@ -2027,10 +2152,10 @@ Drill into your data across multiple dimensions to find root causes.
 
 **Real Example - Analyzing Revenue Drop:**
 ```
-Analyze: Total Revenue (showing $50K decline)
+Analyze: Revenue Change vs Prior Year (showing -$50K)
 Click + → By Region → "West" shows biggest drop
 Click + → By Product → "Laptops" in West showing issues
-Click + → By Salesperson → "John Smith" territory problem identified!
+Click + → By Salesperson → one territory stands out: ask why before concluding
 ```
 
 **AI Splits:**
@@ -2043,7 +2168,7 @@ Click + → By Salesperson → "John Smith" territory problem identified!
 Automatically generates text descriptions of your data - great for executive summaries.
 
 **Creating Smart Narrative:**
-1. Click **Smart Narrative** in Visualizations pane
+1. Click **Smart Narrative** (shown as **Narrative** in newer versions) in Visualizations pane
 2. It automatically describes key insights from your data
 3. Or select specific visuals first to summarize those
 
@@ -2099,8 +2224,8 @@ Predict future values based on historical trends.
 Let Power BI automatically analyze your data for interesting patterns.
 
 **Using Quick Insights:**
-1. In Power BI Service, go to your dataset
-2. Click **...** (more options) > **Quick Insights**
+1. In Power BI Service, go to your semantic model (Import models only, not DirectQuery)
+2. Click **...** (more options) > **Quick Insights** (the label may vary)
 3. Wait for analysis to complete
 4. Review automatically discovered insights
 
@@ -2114,10 +2239,10 @@ Let Power BI automatically analyze your data for interesting patterns.
 
 | Feature | Best For | Tips |
 |---------|----------|------|
-| Q&A | Self-service exploration | Train synonyms, use good column names |
-| Key Influencers | Understanding drivers | Include diverse explanatory fields |
+| Q&A | Nothing new - retires February 2027 | Replace existing Q&A visuals now |
+| Key Influencers | Finding associations to investigate | Include diverse explanatory fields |
 | Decomposition Tree | Root cause analysis | Order dimensions logically |
-| Smart Narrative | Executive summaries | Customize for your audience |
+| Smart Narrative | Executive summaries | Read and edit every sentence before sending |
 | Anomaly Detection | Monitoring dashboards | Adjust sensitivity for your data |
 | Forecast | Planning/Budgeting | Show confidence intervals |
 
@@ -2125,7 +2250,7 @@ Let Power BI automatically analyze your data for interesting patterns.
 
 ## Field Parameters
 
-Field Parameters let users dynamically switch which fields appear in visuals - one of the most powerful modern features!
+Field Parameters let users dynamically switch which fields appear in visuals - no custom DAX needed.
 
 ### What Are Field Parameters?
 
@@ -2239,17 +2364,23 @@ Apply to ANY measure automatically!
 
 ### Creating Calculation Groups
 
-**Note:** Calculation Groups are created using external tools like Tabular Editor (free).
+You can create them directly in Power BI Desktop. Source: [Create calculation groups](https://learn.microsoft.com/en-us/power-bi/transform-model/calculation-groups).
 
-**Using Tabular Editor:**
-1. Download and install **Tabular Editor** (free version works)
-2. In Power BI Desktop, click **External Tools** > **Tabular Editor**
-3. Right-click **Calculation Groups** folder
-4. Click **Create New** > **Calculation Group**
-5. Name it "Time Intelligence"
-6. Right-click the calculation group > **Create New** > **Calculation Item**
+**Click-by-Click:**
+1. Click **Model View**
+2. On the **Home** ribbon, click **Calculation group**
+3. Accept the prompt to turn on **Discourage implicit measures**. From then on you must use explicit measures (`Total Sales = SUM(...)`); dragging a numeric column into Values no longer sums it
+4. In the Data pane (**Model** tab), rename the group "Time Intelligence" and its column "Time Calculation"
+5. Right-click **Calculation items** > **New calculation item** for each formula below
+
+**Optional:** Tabular Editor (free version) and TMDL view can also create them, which is faster for many items.
 
 ### Common Calculation Items
+
+**Actual (no change):** without this item you cannot show the plain value next to the others.
+```dax
+SELECTEDMEASURE()
+```
 
 **YTD (Year-to-Date):**
 ```dax
@@ -2279,19 +2410,22 @@ VAR PYValue = CALCULATE(SELECTEDMEASURE(), SAMEPERIODLASTYEAR(DateTable[Date]))
 RETURN
 DIVIDE(CurrentValue - PYValue, PYValue)
 ```
+Turn on **Dynamic format string** for this item and enter `"0.0%"`. Otherwise 11% of a dollar measure displays as $0.
 
 ### Using Calculation Groups in Reports
 
-1. The calculation group appears as a column in Fields pane
+1. The calculation group appears as a column in the Data pane
 2. Add it to a slicer or matrix rows/columns
 3. Select a calculation item
 4. All measures automatically use that time calculation!
+
+**⚠️ Watch out:** the item applies to *every* measure in the visual, including ones where it makes no sense (YTD of a margin % is fine, YTD of a year-end balance is not).
 
 **Example Matrix:**
 ```
 Rows: Product Category
 Columns: Time Intelligence (calculation group)
-Values: Total Sales, Total Quantity
+Values: Total Sales
 
 Result:
               | Actual | YTD    | PY     | YoY %
@@ -2309,13 +2443,16 @@ Clothing      | $30K   | $150K  | $28K   | 7%
 |------|--------------|----------|
 | **Import** | Data loaded into Power BI memory | Small-medium datasets, best performance |
 | **DirectQuery** | Queries run live against source | Real-time data, huge datasets |
-| **Dual** | Both Import and DirectQuery | Flexibility for relationships |
-| **Composite** | Mix of Import and DirectQuery | Best of both worlds |
+| **Dual** | Table acts as Import or DirectQuery, whichever suits the query | Dimensions shared by both kinds of fact table |
+| **Composite** | Model that mixes storage modes | Large detail plus fast summaries |
+| **Direct Lake** | Reads OneLake tables without a separate import copy | Large data already in Microsoft Fabric (needs Fabric capacity; see [overview](https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview)) |
+
+**DirectQuery limits:** a query fails if it, or a step inside it, returns more than 1,000,000 rows (capacity admins can raise this), and queries time out after 4 minutes. Source: [About DirectQuery](https://learn.microsoft.com/en-us/power-bi/connect-data/desktop-directquery-about).
 
 ### When to Use DirectQuery
 
 **Use DirectQuery when:**
-- Data is too large to import (100GB+)
+- Data is too large to import, even after removing columns and summarizing (see [model size limits](#data))
 - Need real-time data (stock prices, IoT sensors)
 - Source requires data to stay in place (compliance)
 - Data changes frequently throughout the day
@@ -2332,10 +2469,12 @@ You can mix Import and DirectQuery in the same model:
 **Click-by-Click:**
 1. Connect to first source (e.g., SQL Server - DirectQuery)
 2. Connect to second source (e.g., Excel - Import)
-3. Power BI asks to convert to Composite model
-4. Click **OK**
+3. Power BI shows a security notice about combining sources. Read it (see below)
+4. Click **OK** if that is acceptable
 5. Create relationships between tables
 6. Tables show storage mode icon
+
+**⚠️ Data can cross sources.** Values from one source can be placed in the queries sent to another, where its administrators could see them. Do not combine confidential data (payroll, client lists) with a DirectQuery source whose operators should not see it. Source: [Composite models - security implications](https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-composite-models).
 
 ### Aggregations for Performance
 
@@ -2352,15 +2491,25 @@ When user drills to daily detail → Queries DirectQuery
 
 **Setting Up Aggregations:**
 1. Create aggregated table in Power Query
-2. In Model view, click on aggregated table
+2. In Model view or the Data pane, right-click the aggregated table
 3. Click **Manage aggregations**
-4. Map aggregated columns to detail columns
+4. Map aggregated columns to detail columns (the detail table must be DirectQuery)
+5. Check that a monthly total from the aggregate equals the total from the detail
 
 ---
 
 ## Dataflows
 
 Dataflows centralize data preparation - transform once, use in many reports.
+
+**Gen1 or Gen2?**
+
+| Type | License | Status (December 2026) |
+|------|---------|------------------------|
+| **Dataflow Gen1** | Pro, Premium Per User, or capacity | Microsoft calls it legacy with no new investment, but it is still supported and has no announced end date |
+| **Dataflow Gen2** | Fabric capacity | Where new features go; can write to a lakehouse or warehouse |
+
+The steps below are for Gen1. Pro-only teams can keep using it; choose Gen2 for new work if you have Fabric capacity.
 
 ### What Are Dataflows?
 
@@ -2384,8 +2533,8 @@ Report 3 → Uses Dataflow
 **Click-by-Click:**
 1. Go to **Power BI Service**
 2. Open a workspace
-3. Click **+ New** > **Dataflow**
-4. Choose **Define new tables** or **Link tables from other dataflows**
+3. Click **+ New item** > **Dataflow** (Gen1; labels vary by workspace)
+4. Choose **Define new tables** (linking tables from other dataflows needs Premium Per User or a capacity)
 5. Connect to your data source
 6. Apply transformations in Power Query Online
 7. Click **Save & Close**
@@ -2407,7 +2556,7 @@ Report 3 → Uses Dataflow
 | **Single source of truth** | Transform once, use everywhere |
 | **Reduced refresh time** | Reports connect to pre-transformed data |
 | **IT/Self-service separation** | IT manages dataflows, analysts build reports |
-| **Incremental refresh** | Only refresh new/changed data |
+| **Incremental refresh** | Only refresh new/changed data ([needs Premium Per User or a capacity](https://learn.microsoft.com/en-us/power-bi/transform-model/dataflows/dataflows-premium-features)) |
 | **Reusability** | Same dataflow feeds multiple reports |
 
 ---
@@ -2415,6 +2564,10 @@ Report 3 → Uses Dataflow
 ## Row-Level Security (RLS)
 
 RLS restricts data access based on who's viewing the report.
+
+**⚠️ RLS only restricts people with the workspace Viewer role (or who get the content through an app or share link without edit rights).** Workspace **Admins, Members, and Contributors see all rows**, whatever roles you set up. Never add someone to a workspace as Contributor "so they can see the report" if they should see only part of the data. Source: [Row-level security in Power BI](https://learn.microsoft.com/en-us/power-bi/enterprise/service-admin-rls).
+
+RLS also does nothing for anyone who has the .pbix file, or for exported Excel, PDF, and PowerPoint copies passed on to others.
 
 ### Creating Roles
 
@@ -2447,12 +2600,14 @@ RLS restricts data access based on who's viewing the report.
 // Users only see their own sales
 ```
 
+Where you can, put the filter on a dimension table (for example `Region[Region]`), so it flows to every related fact table. A filter on `Sales` alone leaves other fact tables, such as Budget or Payroll, wide open.
+
 ### Testing RLS
 
 **Click-by-Click:**
 1. Click **Modeling** → **View as**
 2. Check the role to test
-3. Optionally enter email to test USERPRINCIPALNAME()
+3. To test USERPRINCIPALNAME(), also check **Other user** and enter an email address
 4. Click **OK**
 5. View report as that role
 6. Click **Stop viewing** when done
@@ -2461,10 +2616,14 @@ RLS restricts data access based on who's viewing the report.
 
 1. Publish report to Power BI Service
 2. Go to workspace
-3. Click **...** (more options) on dataset
+3. Click **...** (more options) on the semantic model
 4. Click **Security**
-5. Add users/groups to roles
+5. Add users/groups to roles (groups are easier to maintain)
 6. Click **Save**
+7. Next to the role name, click **...** > **Test as role** and check the results
+8. Have one real Viewer in each role open the report and confirm the total against a figure you know
+
+For a full test plan with expected numbers, see [Testing Row-Level Security](docs/rls-testing.md).
 
 ---
 
@@ -2485,9 +2644,12 @@ RLS restricts data access based on who's viewing the report.
 
 | Workspace Type | Who Can Access | Best For |
 |----------------|----------------|----------|
-| **My Workspace** | Only you | Personal reports, testing |
-| **Shared Workspace** | Workspace members | Team collaboration |
-| **App Workspace** | App users | Distributing to organization |
+| **My workspace** | You, plus anyone you share with | Personal reports, testing |
+| **Workspace** | People you give a role | Team collaboration, and the source for an app |
+
+("App workspace" is an old term. Today you publish an **app** *from* a normal workspace.)
+
+**Roles:** Admin (full control), Member (edit and share), Contributor (edit), Viewer (read). Give the lowest role that works. Only Viewers are limited by RLS. See [workspace roles](https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-roles-new-workspaces).
 
 **Creating a Workspace:**
 1. In Power BI Service, click **Workspaces**
@@ -2504,9 +2666,12 @@ Apps package reports and dashboards for easy distribution.
 1. Go to your workspace
 2. Click **Create app**
 3. Fill in **Setup**: Name, description, logo
-4. **Navigation**: Choose which reports to include, set order
-5. **Permissions**: Who can access the app
+4. **Content**: Choose which reports to include, set order
+5. **Audience**: Who can access the app, and which items each group sees
 6. Click **Publish app**
+7. After you change a report, click **Update app**, or some changes will not reach app users
+
+Source: [Publish a workspace app](https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-create-distribute-apps).
 
 ---
 
@@ -2515,7 +2680,7 @@ Apps package reports and dashboards for easy distribution.
 ### Prerequisites
 
 For on-premises data (Excel on your computer, local SQL Server):
-1. Install **Power BI Gateway**
+1. Install the **on-premises data gateway** (standard mode for shared use) on a computer that stays on
 2. Configure gateway in Power BI Service
 
 For cloud data (SharePoint, Azure SQL):
@@ -2526,14 +2691,17 @@ For cloud data (SharePoint, Azure SQL):
 **Click-by-Click:**
 1. Go to Power BI Service
 2. Navigate to your workspace
-3. Click **...** on your dataset
+3. Click **...** on your semantic model
 4. Click **Settings**
 5. Expand **Scheduled refresh**
-6. Toggle **Keep your data up to date** ON
+6. Turn the refresh schedule **On**
 7. Set refresh frequency:
    - **Daily** at specific times
    - **Weekly** on specific days
-8. Click **Apply**
+8. Add an email address for failure notices
+9. Click **Apply**
+
+**⚠️ Silent stale data:** Power BI turns the schedule off after 4 failed refreshes in a row, and the report keeps showing old numbers. Put a "Data as of" date on every report. Source: [Configure scheduled refresh](https://learn.microsoft.com/en-us/power-bi/connect-data/refresh-scheduled-refresh).
 
 ### Refresh Frequency Limits
 
@@ -2541,25 +2709,27 @@ For cloud data (SharePoint, Azure SQL):
 |---------|----------------------|
 | **Pro** | 8 |
 | **Premium Per User** | 48 |
-| **Premium Capacity** | 48 |
+| **Fabric capacity (F SKU) or legacy Premium capacity (P SKU)** | 48 |
+
+The Pro limit also counts refreshes started through the REST API. On a capacity, XMLA and API refreshes are not bound by the 48. Source: [Data refresh in Power BI](https://learn.microsoft.com/en-us/power-bi/connect-data/refresh-data).
 
 ### Configuring Data Source Credentials
 
 **Click-by-Click:**
-1. In dataset settings, expand **Data source credentials**
+1. In the semantic model settings, expand **Data source credentials**
 2. Click **Edit credentials** for each source
-3. Enter username and password
-4. Set **Privacy level**
+3. Choose the sign-in method (OAuth2 for Microsoft 365 and most cloud sources; username and password only where the source needs it)
+4. Set **Privacy level** (use **Organizational** or **Private** for company data, not Public)
 5. Click **Sign in**
 
 ### Gateway Configuration
 
 **For On-Premises Data:**
-1. Download and install Power BI Gateway
-2. Sign in with Power BI account
-3. Register the gateway
+1. Download and install the on-premises data gateway
+2. Sign in with your work or school account
+3. Register the gateway and store the recovery key somewhere safe
 4. Add data sources to gateway
-5. In Power BI Service, map dataset to gateway
+5. In Power BI Service, map the semantic model to the gateway
 
 ---
 
@@ -2572,7 +2742,7 @@ Slow reports frustrate users and waste resources. Here's how to make your report
 The built-in Performance Analyzer shows exactly what's slow.
 
 **Click-by-Click:**
-1. Click **View** tab
+1. Click **Optimize** tab (the **View** tab has the same button)
 2. Click **Performance analyzer**
 3. Click **Start recording**
 4. Interact with your report (change slicers, etc.)
@@ -2585,7 +2755,7 @@ The built-in Performance Analyzer shows exactly what's slow.
 |--------|------------------|
 | **DAX query** | Time to calculate measures |
 | **Visual display** | Time to render the visual |
-| **Other** | Network, service overhead |
+| **Other** | Preparing queries, waiting for other visuals, background work ([definition](https://learn.microsoft.com/en-us/power-bi/create-reports/performance-analyzer)) |
 
 ### The Performance Checklist
 
@@ -2604,31 +2774,36 @@ The built-in Performance Analyzer shows exactly what's slow.
 BAD:  Unique Transaction IDs = 10 million distinct values
 GOOD: Aggregated Transaction Count = 1 value per category/day
 ```
+Keep the transaction ID if users must trace a total back to a voucher or invoice; that audit trail can be worth the size.
 
 #### 2. DAX Optimization
 
-**Slow:**
+**SUMX is not automatically slow.** `SUM(Sales[Amount])` is shorthand for `SUMX(Sales, Sales[Amount])`, and simple row arithmetic runs in the fast storage engine. These perform about the same:
 ```dax
-// Iterates row-by-row, very slow
 Sales with Tax = SUMX(Sales, Sales[Amount] * 1.1)
-```
-
-**Fast:**
-```dax
-// Direct aggregation, much faster
 Sales with Tax = SUM(Sales[Amount]) * 1.1
 ```
 
+**Iterators get slow when each row triggers a measure (context transition):**
+```dax
+// SLOW - evaluates [Total Sales] once per sales row
+Avg Sale = AVERAGEX(Sales, [Total Sales])
+
+// FAST - reads the column directly
+Avg Sale = AVERAGE(Sales[Amount])
+```
+The slow version can also be wrong if the table has duplicate rows.
+
 **Use Variables for Repeated Calculations:**
 ```dax
-// SLOW - calculates SUM twice
+// SLOW - may calculate [Previous Year] twice
 Growth = (SUM(Sales[Amount]) - [Previous Year]) / [Previous Year]
 
-// FAST - calculates once, uses twice
+// FAST - calculates it once, uses it twice
 Growth =
-VAR Current = SUM(Sales[Amount])
-VAR Previous = [Previous Year]
-RETURN DIVIDE(Current - Previous, Previous, 0)
+VAR CurrentSales = SUM(Sales[Amount])
+VAR PreviousSales = [Previous Year]
+RETURN DIVIDE(CurrentSales - PreviousSales, PreviousSales)
 ```
 
 **Avoid These Slow Patterns:**
@@ -2636,21 +2811,22 @@ RETURN DIVIDE(Current - Previous, Previous, 0)
 // SLOW - FILTER with big table
 CALCULATE(SUM(Sales[Amount]), FILTER(Sales, Sales[Region] = "East"))
 
-// FAST - Simple filter
-CALCULATE(SUM(Sales[Amount]), Sales[Region] = "East")
+// FAST - Filter one column; KEEPFILTERS keeps the user's own Region filter
+CALCULATE(SUM(Sales[Amount]), KEEPFILTERS(Sales[Region] = "East"))
 
-// SLOW - COUNTROWS with FILTER
+// OFTEN SLOWER - COUNTROWS with FILTER
 COUNTROWS(FILTER(Sales, Sales[Amount] > 100))
 
-// FAST - CALCULATE with COUNTROWS
-CALCULATE(COUNTROWS(Sales), Sales[Amount] > 100)
+// OFTEN FASTER - CALCULATE with COUNTROWS
+CALCULATE(COUNTROWS(Sales), KEEPFILTERS(Sales[Amount] > 100))
 ```
+Without `KEEPFILTERS` the short version is not the same calculation: it *replaces* the user's filter on that column. With "West" selected it would still return East.
 
 #### 3. Visual Optimization
 
 | Issue | Impact | Solution |
 |-------|--------|----------|
-| Too many visuals per page | Each visual = separate query | Limit to 8-10 visuals per page |
+| Too many visuals per page | Each visual sends at least one query | Aim for 8-10 or fewer visuals per page |
 | Tables with many columns | More data to load | Show only essential columns |
 | High cardinality in visuals | Thousands of data points | Aggregate or filter data |
 | Complex custom visuals | Heavy JavaScript rendering | Use native visuals when possible |
@@ -2659,34 +2835,35 @@ CALCULATE(COUNTROWS(Sales), Sales[Amount] > 100)
 #### 4. Report Design for Speed
 
 **Use Report-Level Filters:**
-- Filters applied once to all visuals (not per-visual)
-- Reduces total queries
+- Set once and applied to every visual, so pages stay consistent
+- Each visual still runs its own query, but on less data
 
-**Enable "Reduce queries" option:**
-1. Click **File** > **Options** > **Report settings**
-2. Enable **Reduce the number of queries sent**
-3. Users click "Apply" for filters instead of instant filtering
+**Turn on query reduction (most useful for DirectQuery):**
+1. Click **Optimize** > **Optimization presets** > **Query reduction**
+2. Users click "Apply" for filters instead of instant filtering
+3. To fine-tune: **File** > **Options and settings** > **Options** > **Query reduction**
+
+Source: [Optimize ribbon](https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-optimize-ribbon).
 
 **Page Display Tips:**
-- Hidden pages still refresh - delete unused pages
-- Use bookmarks to show/hide visuals instead of many pages
+- A page's visuals query when someone opens the page, so extra pages mainly cost maintenance. Delete unused ones, and remember that hiding a page is not security
+- Splitting a crowded page into two is usually faster than stacking visuals
 - Design "summary" pages with fewer visuals for initial load
 
 ### Model Size Optimization
 
 **Check Current Size:**
-1. Save your .pbix file
-2. File size = approximately model size in memory
-3. For detailed analysis, use DAX Studio (External Tools)
+1. The .pbix file size is only a rough guide: the file is compressed, and the model in memory is normally larger
+2. For real numbers, use DAX Studio (External Tools) > **Advanced** > **View Metrics**
 
 **Reduce Model Size:**
 
 | Technique | How To |
 |-----------|--------|
 | Remove columns | Power Query: Right-click > Remove |
-| Reduce precision | Change Decimal to Whole Number where possible |
+| Reduce precision | Use Whole Number for counts and **Fixed decimal number** for money. Never drop cents to save space |
 | Summarize data | Aggregate daily to monthly if detail not needed |
-| Disable auto date/time | File > Options > Data Load > uncheck "Auto date/time" |
+| Disable auto date/time | File > Options and settings > Options > Data Load > uncheck "Auto date/time" |
 | Integer keys | Use integer IDs instead of text keys |
 
 ### Incremental Refresh
@@ -2697,27 +2874,35 @@ Only refresh new/changed data instead of everything.
 1. Create parameters in Power Query:
    - `RangeStart` (Date/Time)
    - `RangeEnd` (Date/Time)
-2. Filter your table using these parameters
-3. Right-click table in Fields > **Incremental refresh**
-4. Configure:
+2. Filter your date column: **is after or equal to** `RangeStart` **And** **is before** `RangeEnd`. If both ends say "or equal to", boundary rows load twice
+3. Check that this filter step [folds](#query-folding---the-secret-to-performance). If it does not, every period still reads the whole table
+4. In the Data pane, right-click the table > **Incremental refresh**
+5. Configure:
    - Archive data: Store X years
    - Incremental refresh: Refresh last X days
    - Detect data changes (optional)
+6. Publish, then refresh in the Service. The policy only takes effect there
 
 **Example Configuration:**
 ```
-Archive: 3 years of data (only refreshed once)
+Archive: 3 years of data (loaded once, then left alone)
 Incremental: Last 10 days (refreshed each time)
 Detect changes: Yes (only refresh if data changed)
 ```
+
+**⚠️ For accounting data:** changes to older rows are **not** picked up. With the setup above, a journal entry posted today but dated last month never appears, and the report stops agreeing with the ledger. Make the refresh window longer than your latest possible back-dated entry, and run a full refresh after close. Rows older than the archive period are dropped.
+
+Source: [Incremental refresh overview](https://learn.microsoft.com/en-us/power-bi/connect-data/incremental-refresh-overview).
 
 ---
 
 ## External Tools
 
-External tools extend Power BI's capabilities for power users.
+External tools extend Power BI's capabilities for power users. They come from third parties, not Microsoft. Get your IT team's approval, download only from the publisher's own site, and back up the .pbix before you let a tool write to it.
 
 ### Tabular Editor (Free)
+
+Version 2 is free. Version 3 is a paid product.
 
 **What It Does:**
 - Create/edit calculation groups
@@ -2746,7 +2931,6 @@ External tools extend Power BI's capabilities for power users.
 - Analyze query performance
 - View detailed model statistics
 - Export data
-- Find unused columns/measures
 
 **Installation:**
 1. Download from [daxstudio.org](https://daxstudio.org)
@@ -2763,19 +2947,20 @@ External tools extend Power BI's capabilities for power users.
 | **DMV Queries** | Internal model metadata |
 
 **Sample Query to Find Large Columns:**
-```dax
+```sql
 SELECT
-    [DIMENSION_NAME] as [Table],
-    [ATTRIBUTE_NAME] as [Column],
-    [DICTIONARY_SIZE] as [Size MB]
-FROM $SYSTEM.DISCOVER_STORAGE_TABLE_COLUMN_SEGMENTS
-ORDER BY [DICTIONARY_SIZE] DESC
+    DIMENSION_NAME,
+    ATTRIBUTE_NAME,
+    DICTIONARY_SIZE
+FROM $SYSTEM.DISCOVER_STORAGE_TABLE_COLUMNS
+ORDER BY DICTIONARY_SIZE DESC
 ```
+`DICTIONARY_SIZE` is in **bytes** and covers only the column's list of distinct values, not its row data. For full column sizes use **View Metrics**. Source: [rowset reference](https://learn.microsoft.com/en-us/previous-versions/sql/sql-server-2012/gg492118(v=sql.110)).
 
 ### ALM Toolkit (Free)
 
 **What It Does:**
-- Compare two Power BI files
+- Compare two semantic models (not report pages)
 - Deploy changes between environments
 - Track model differences
 - Automate deployments
@@ -2787,14 +2972,14 @@ ORDER BY [DICTIONARY_SIZE] DESC
 
 ### Best Practice Analyzer
 
-Built into Tabular Editor - checks your model for common issues:
+Built into Tabular Editor - checks your model against a set of rules you load (Microsoft publishes a common set):
 
-**Checks Include:**
-- Measures not in display folders
-- Columns that should be hidden
-- Missing descriptions
-- Large tables without aggregations
-- Unused objects
+**Typical Rules:**
+- Relationship key columns that should be hidden
+- Measures with no format string
+- Division with `/` instead of `DIVIDE`
+- Decimal columns that could use a smaller type
+- Unused hidden objects
 
 **Running BPA:**
 1. Open model in Tabular Editor
@@ -2802,6 +2987,8 @@ Built into Tabular Editor - checks your model for common issues:
 3. Review and fix issues
 
 ### Power BI Helper (Free)
+
+A RADACAD tool. We could not confirm that it is still maintained or works with current Desktop versions. Test it on a copy first.
 
 **What It Does:**
 - Document your model
@@ -2832,7 +3019,7 @@ Built into Tabular Editor - checks your model for common issues:
 
 ✅ **DO:**
 - Use variables for readability and performance
-- Use DIVIDE() instead of /
+- Use DIVIDE() instead of / when the bottom number can be zero or blank
 - Use ISBLANK() to handle missing data
 - Keep measures simple and focused
 - Document complex measures with comments
@@ -2841,7 +3028,7 @@ Built into Tabular Editor - checks your model for common issues:
 - Use calculated columns for aggregations
 - Nest too many IF statements (use SWITCH)
 - Create circular dependencies
-- Use FILTER when CALCULATE is sufficient
+- Use FILTER on a whole table when a simple column filter in CALCULATE is sufficient
 
 ### Visualizations
 
@@ -2868,7 +3055,7 @@ Built into Tabular Editor - checks your model for common issues:
 - Use Performance Analyzer to identify bottlenecks
 
 **Using Performance Analyzer:**
-1. Click **View** → **Performance Analyzer**
+1. Click **Optimize** (or **View**) → **Performance analyzer**
 2. Click **Start recording**
 3. Click **Refresh visuals**
 4. Review times for each visual
@@ -2925,8 +3112,9 @@ Profit Margin = [Profit] / [Sales]
 
 **Right:**
 ```dax
-Profit Margin = DIVIDE([Profit], [Sales], 0)
+Profit Margin = DIVIDE([Profit], [Sales])
 ```
+This returns blank when there are no sales. Adding `, 0` would show a 0% margin, which reads as a real result.
 
 ---
 
@@ -2960,6 +3148,7 @@ Profit Margin = DIVIDE([Profit], [Sales], 0)
 - Always use "View as" to test each role
 - Test with actual user emails
 - Verify filters are correctly applied
+- Check workspace roles: Admins, Members, and Contributors bypass RLS
 
 ---
 
@@ -2969,14 +3158,16 @@ Profit Margin = DIVIDE([Profit], [Sales], 0)
 
 **Wrong:**
 ```dax
-// If Sales table already has daily totals
-Avg Sales = AVERAGE(Sales[DailyTotal])  // Average of totals ≠ True average
+// MarginPct is a column: each job's profit / revenue
+Avg Margin = AVERAGE(Jobs[MarginPct])  // A tiny job counts as much as a huge one
 ```
 
 **Right:**
 ```dax
-Avg Sales = AVERAGEX(Sales, [Amount])  // Row-level average
+Overall Margin = DIVIDE(SUM(Jobs[Profit]), SUM(Jobs[Revenue]))
 ```
+
+**Example:** Job A earns $10,000 on $100,000 (10%). Job B earns $500 on $1,000 (50%). The average of the two percentages is 30%. The true overall margin is $10,500 / $101,000 = 10.4%.
 
 ---
 
@@ -2985,8 +3176,8 @@ Avg Sales = AVERAGEX(Sales, [Amount])  // Row-level average
 **Problem:** "Circular dependency" error.
 
 **Solution:**
-- Calculated columns can only reference columns loaded from source
-- Measures should reference other measures, not calculated columns that reference the measure
+- Calculated columns may reference other calculated columns, but never in a loop (A uses B, B uses A)
+- Watch for hidden loops: a calculated column that calls a measure or `CALCULATE` depends on *every* column in its table, so two such columns can depend on each other
 - Redesign your calculations
 
 ---
@@ -3005,7 +3196,7 @@ Sales 2024 = CALCULATE([Total Sales], Sales[Year] = 2024)
 Sales Current Year = CALCULATE([Total Sales], YEAR(TODAY()) = DateTable[Year])
 ```
 
-Or better - use proper time intelligence!
+Or better - use proper time intelligence! (In the Service, `TODAY()` uses UTC, so the date can be a day off from yours. For closed periods, let the user pick the period with a slicer.)
 
 ---
 
@@ -3015,8 +3206,8 @@ Or better - use proper time intelligence!
 
 **Solution:**
 - Use Power Query parameters for connection strings
-- Use What-If parameters for threshold values
-- Makes maintenance easier!
+- Use **Numeric range** parameters (formerly "What-If") for threshold values
+- Never store passwords or keys in a parameter: anyone with the file can read them
 
 ---
 
@@ -3035,9 +3226,9 @@ When things go wrong, here's how to diagnose and fix common issues.
 
 | Possible Cause | Solution |
 |----------------|----------|
-| Wrong credentials | Update credentials in dataset settings |
-| Firewall blocking | Whitelist Power BI IP addresses |
-| VPN required | Connect to VPN before refresh |
+| Wrong credentials | Update credentials in the semantic model settings |
+| Firewall blocking | Use an on-premises data gateway inside the network. Do not open a database to the internet; ask IT |
+| VPN required | Desktop: connect to VPN first. Service: use a gateway inside the network |
 | Gateway offline | Restart gateway service |
 | Source renamed/moved | Update connection in Power Query |
 
@@ -3090,12 +3281,12 @@ When things go wrong, here's how to diagnose and fix common issues.
 
 **Solutions:**
 
-1. **Try opening in a different Power BI version**
+1. **Update Power BI Desktop.** A file saved in a newer version may not open in an older one
 2. **Extract and inspect:**
-   - Rename .pbix to .zip
+   - Copy the file first, then rename the copy from .pbix to .zip
    - Extract contents
-   - Look for corrupt files
-3. **Recover from autosave:** Check `%localappdata%\Microsoft\Power BI Desktop\AutoRecovery`
+   - Look for corrupt files (look only; an edited and re-zipped file often will not open)
+3. **Recover from autosave:** Find the folder in **File** > **Options and settings** > **Options** > **Auto recovery**. For the downloaded version it is usually `%localappdata%\Microsoft\Power BI Desktop\AutoRecovery`
 4. **Use backup:** Always keep recent backups!
 
 ### Visual Not Showing Data
@@ -3124,7 +3315,7 @@ When things go wrong, here's how to diagnose and fix common issues.
 **Diagnosis Steps:**
 
 1. **Use Performance Analyzer:**
-   - View > Performance Analyzer > Start Recording
+   - Optimize (or View) > Performance analyzer > Start recording
    - Identify slow visuals
 
 2. **Check DAX query time:**
@@ -3152,14 +3343,14 @@ When things go wrong, here's how to diagnose and fix common issues.
 **Troubleshooting Steps:**
 
 1. **Check refresh history:**
-   - Dataset settings > Refresh history
+   - Semantic model > **...** > Refresh history
    - Read error message details
 
 2. **Common causes:**
 
 | Error Message | Solution |
 |---------------|----------|
-| "Credentials expired" | Re-enter credentials |
+| "Credentials expired" | Re-enter credentials (often after a password change) |
 | "Gateway unreachable" | Check gateway status |
 | "Query timeout" | Optimize queries, increase timeout |
 | "Data source error" | Check source availability |
@@ -3186,13 +3377,19 @@ When things go wrong, here's how to diagnose and fix common issues.
    - Many:Many relationships are tricky
 
 3. **Check cross-filter direction:**
-   - Single vs Both
-   - Try changing direction
+   - Filters should flow from the dimension (1) to the fact (many)
+   - Do not switch to Both just to make a number appear: it can create ambiguous paths and wrong totals. Fix the model instead
 
 4. **Look for duplicate keys:**
    ```dax
-   // Find duplicates
-   Duplicate Check = COUNTROWS(FILTER(Table, COUNTROWS(FILTER(ALL(Table), Table[Key] = EARLIER(Table[Key]))) > 1))
+   // Measure: how many CustomerIDs appear more than once (blank = none)
+   Duplicate Keys =
+   COUNTROWS(
+       FILTER(
+           VALUES(Customers[CustomerID]),
+           CALCULATE(COUNTROWS(Customers)) > 1
+       )
+   )
    ```
 
 ---
@@ -3202,15 +3399,24 @@ When things go wrong, here's how to diagnose and fix common issues.
 ### Getting Started
 
 **Q: Is Power BI free?**
-A: Power BI Desktop is completely free to download and use. Power BI Pro ($10/user/month) or Premium licenses are needed to share reports with others in your organization.
+A: Power BI Desktop is completely free to download and use. Sharing with others needs a paid license. US list prices as of December 2026, paid yearly:
+
+| Plan | Price | What you get |
+|------|-------|--------------|
+| **Free** | $0 | Desktop, plus publishing to My workspace. No sharing |
+| **Pro** | $14.00/user/month | Share and collaborate; 1 GB models; 8 refreshes a day |
+| **Premium Per User** | $24.00/user/month | 100 GB models; 48 refreshes a day |
+| **Fabric capacity** | Varies by size | Free users can *view* on F64 or larger |
+
+Pro was $10 and Premium Per User $20 until March 31, 2025. Source: [Microsoft pricing page](https://www.microsoft.com/en-us/power-platform/products/power-bi/pricing). Check it before you budget; prices vary by country and change.
 
 **Q: What are the system requirements?**
-A: Windows 10/11 (64-bit), 2GB RAM minimum (8GB+ recommended), 1GB disk space minimum. Power BI Desktop does not run on Mac natively - use a Windows VM or Parallels.
+A: Microsoft lists 64-bit Windows 10 or Windows Server 2016 or later, 2 GB RAM minimum, and 4 GB or more recommended ([requirements](https://learn.microsoft.com/en-us/power-bi/fundamentals/desktop-get-the-desktop)). Our advice: use Windows 11, because Windows 10 left standard support on October 14, 2025, and 8 GB of RAM or more (16 GB for large models). Desktop does not run natively on a Mac.
 
 **Q: Can I use Power BI on Mac?**
 A: Power BI Desktop requires Windows. Options for Mac users:
 - Use Parallels or VMware to run Windows
-- Use Power BI Service (web-based) to view reports
+- Use Power BI Service in a browser. You can now create reports and edit semantic models there, not just view them, though Desktop still has more features
 - Use Azure Virtual Desktop
 
 **Q: What's the difference between Power BI Desktop and Power BI Service?**
@@ -3225,8 +3431,8 @@ A: 100+ sources including Excel, SQL Server, SharePoint, Salesforce, Google Anal
 
 **Q: How much data can Power BI handle?**
 A:
-- Import mode: 1GB compressed model size (Pro), 400GB (Premium)
-- DirectQuery: No limit (queries run against source)
+- Import mode, per model: 1 GB on Pro, 100 GB on Premium Per User. On Fabric capacity it depends on the size you buy (F64 = 25 GB, and refresh needs spare room within that)
+- DirectQuery: no cap on the size of the source, but a query that returns over 1,000,000 rows fails and queries time out after 4 minutes
 - Practical limit depends on your RAM and acceptable performance
 
 **Q: Can I combine data from multiple sources?**
@@ -3246,7 +3452,7 @@ A:
 **Q: When should I use SUMX vs SUM?**
 A:
 - **SUM**: Simple sum of a column
-- **SUMX**: Row-by-row calculation, then sum (more flexible but potentially slower)
+- **SUMX**: Row-by-row calculation, then sum. Use it when you must multiply before adding, such as quantity × price. It is slow only when the row expression is complex
 
 ### Performance
 
@@ -3261,28 +3467,31 @@ A: Common causes:
 **Q: Import vs DirectQuery - which should I use?**
 A:
 - **Import** (default): Best performance, data loaded into memory
-- **DirectQuery**: Real-time data, no size limit, but slower
+- **DirectQuery**: Current data and no copy of the source, but slower and with query limits
+- **Direct Lake**: Worth a look if your data is already in Microsoft Fabric
 - Use Import unless you have a specific reason for DirectQuery
 
 **Q: How do I reduce file size?**
 A:
 1. Remove unused columns in Power Query
-2. Disable Auto date/time (File > Options)
+2. Disable Auto date/time (File > Options and settings > Options > Data Load)
 3. Use integers instead of text for keys
 4. Aggregate data where possible
 
 ### Sharing
 
 **Q: How do I share reports with others?**
-A: Options (require Pro or Premium license):
-1. Publish to workspace, give access
+A: Options (you need Pro or Premium Per User; see [Licensing](#licensing) for viewers):
+1. Publish to workspace, give access (Viewer role if they only read)
 2. Create an App
 3. Share directly via link
 4. Embed in SharePoint/Teams
-5. Export to PDF/PowerPoint
+5. Export to PDF/PowerPoint (a static copy: it goes stale, and anyone who receives it can read it)
 
 **Q: Can external users view my reports?**
-A: Yes, with "Publish to web" (public - be careful!) or Azure AD B2B guest access (secure, requires licenses).
+A: Yes, as guests in Microsoft Entra B2B (formerly Azure AD B2B). They sign in, and they need a license or content on a large enough capacity.
+
+**⚠️ Never use "Publish to web" for client, employee, or company data.** It creates a public link with no sign-in: [anyone on the internet can view the report](https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-publish-to-web). Use it only for data you would post publicly. Ask your admin to turn it off if you do not need it.
 
 **Q: What's the difference between a workspace and an app?**
 A:
@@ -3296,13 +3505,18 @@ A:
 | Activity | License Needed |
 |----------|----------------|
 | Build reports in Desktop | Free |
-| Publish to Service | Pro or Premium Per User |
-| Share with Pro users | Both need Pro |
-| Share via App to many users | Premium capacity |
-| Embed in applications | Embedded or Premium |
+| Publish to My workspace | Free |
+| Publish to any other workspace | Pro or Premium Per User |
+| Share with a few colleagues | Everyone needs Pro (or Premium Per User) |
+| Share with many read-only users | Content on Fabric F64 or larger: viewers can be free. Authors still need Pro or Premium Per User |
+| Embed in applications | For your own signed-in staff: same as above. For customers: a capacity (Fabric F SKU or Power BI Embedded) |
+
+Sources: [Fabric licenses](https://learn.microsoft.com/en-us/fabric/enterprise/licenses), [features by license](https://learn.microsoft.com/en-us/power-bi/fundamentals/service-features-license-type).
+
+**What happened to Premium capacity?** Microsoft is phasing out the Premium P SKUs in favor of Fabric F SKUs. New customers have not been able to buy P SKUs since July 1, 2024, and existing customers move over at the end of their agreement. Pro and Premium Per User are not being retired. Source: [Microsoft's announcement](https://www.microsoft.com/en-us/licensing/news/power-bi-premium-sku-retirement).
 
 **Q: Can free users view reports?**
-A: Free users can only view content in Premium capacity workspaces (via Apps). They cannot access Pro workspaces.
+A: Only content on a Fabric capacity of F64 or larger (or a legacy P1 or larger), with the Viewer role or through an app. On smaller capacities (F2 to F32) and in Pro workspaces, every viewer needs Pro or Premium Per User.
 
 ### Troubleshooting
 
@@ -3336,11 +3550,11 @@ A: Check:
 | `COUNT` | Count values | `COUNT(Sales[ID])` |
 | `COUNTROWS` | Count rows | `COUNTROWS(Sales)` |
 | `DISTINCTCOUNT` | Unique count | `DISTINCTCOUNT(Sales[CustomerID])` |
-| `CALCULATE` | Change context | `CALCULATE(SUM(Sales[Amount]), Filter)` |
+| `CALCULATE` | Change context | `CALCULATE(SUM(Sales[Amount]), Products[Category]="Toys")` |
 | `FILTER` | Filter table | `FILTER(Sales, Sales[Amount]>100)` |
-| `ALL` | Remove filters | `ALL(Sales)` |
+| `ALL` | Remove filters | `CALCULATE([Total Sales], ALL(Sales))` |
 | `RELATED` | Get related value | `RELATED(Products[Category])` |
-| `DIVIDE` | Safe division | `DIVIDE([A], [B], 0)` |
+| `DIVIDE` | Safe division (blank if [B] is 0) | `DIVIDE([A], [B])` |
 | `IF` | Condition | `IF([Sales]>100, "High", "Low")` |
 | `SWITCH` | Multiple conditions | `SWITCH([Value], 1, "A", 2, "B", "Other")` |
 
@@ -3353,7 +3567,7 @@ A: Check:
 | `TOTALQTD` | Quarter-to-date total |
 | `SAMEPERIODLASTYEAR` | Same period last year |
 | `PREVIOUSMONTH` | Previous month |
-| `PREVIOUSYEAR` | Previous year |
+| `PREVIOUSYEAR` | The whole previous year (use `SAMEPERIODLASTYEAR` for like-for-like) |
 | `DATESINPERIOD` | Rolling period |
 | `PARALLELPERIOD` | Shifted period |
 
@@ -3362,11 +3576,11 @@ A: Check:
 | Function | Purpose | Example |
 |----------|---------|---------|
 | `Table.RemoveColumns` | Remove columns | `Table.RemoveColumns(Source,{"Col1"})` |
-| `Table.SelectRows` | Filter rows | `Table.SelectRows(Source, each [Amount]>0)` |
+| `Table.SelectRows` | Filter rows | `Table.SelectRows(Source, each [Amount] <> null)` |
 | `Table.AddColumn` | Add column | `Table.AddColumn(Source, "New", each [A]+[B])` |
 | `Table.TransformColumnTypes` | Change types | `Table.TransformColumnTypes(Source,{{"Col",type number}})` |
 | `Text.Upper` | Uppercase | `Text.Upper([Name])` |
-| `Text.Trim` | Remove spaces | `Text.Trim([Name])` |
+| `Text.Trim` | Remove leading/trailing spaces | `Text.Trim([Name])` |
 | `Date.Year` | Extract year | `Date.Year([Date])` |
 
 ### Keyboard Shortcuts
@@ -3380,9 +3594,46 @@ A: Check:
 | `Ctrl + V` | Paste |
 | `Ctrl + A` | Select all visuals |
 | `Ctrl + Click` | Multi-select visuals |
-| `Ctrl + Enter` | Execute DAX formula |
-| `F5` | Presentation mode |
+| `Shift + Enter` | New line in the DAX formula bar |
+| `Ctrl + Enter` | Submit the DAX formula |
+| `Shift + ?` | Show all keyboard shortcuts |
 | `Alt + F4` | Close Power BI Desktop |
+
+Source: [Keyboard shortcuts in Power BI Desktop](https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-accessibility-keyboard-shortcuts).
+
+---
+
+## Retirements and Deadlines
+
+Features that stopped or have an announced end, as of December 2026. Dates have moved before, so check the source before you plan around one.
+
+### Already happened
+
+| Feature | Date | What it means |
+|---------|------|---------------|
+| Old Excel/CSV import *in the Service* | August 31, 2026 | Models created that way no longer load. Models built in Desktop are not affected ([source](https://community.fabric.microsoft.com/blog/fbc_pbiupdatesblog/deprecation-of-old-excel-and-csv-import-experience-in-power-bi-service/5173941)) |
+| R and Python visuals in "embed for your customers" | May 1, 2026 | They show blank ([source](https://community.fabric.microsoft.com/blog/fbc_pbiupdatesblog/announcing-the-retirement-of-r-and-python-visuals-in-power-bi/5400748)) |
+| Scorecard hierarchies and heatmap | April 15, 2026 | Removed. Scorecards themselves continue ([source](https://learn.microsoft.com/en-us/power-bi/create-reports/service-goals-get-started-hierarchies)) |
+
+### Coming up
+
+| Feature | Date | What to do |
+|---------|------|------------|
+| Standalone Copilot page | January 15, 2027 (from [a copy of a Microsoft notice](https://msmessagecenter.com/MC1546429/)) | Use the Copilot pane inside reports |
+| Q&A on iPhone and iPad | January 22, 2027 | Same as Q&A below ([source](https://learn.microsoft.com/en-us/power-bi/explore-reports/end-user-q-and-a)) |
+| **Q&A** (visual, dashboard question box, setup) | **February 2027** | Replace it now. See [Q&A Visual](#qa-visual---ask-questions-in-plain-english) |
+| **R and Python visuals** | **May 2027** | They stop in the Service, including in old reports, and leave later Desktop versions. Rebuild them with built-in visuals. R and Python *steps in Power Query* are not affected ([source](https://community.fabric.microsoft.com/blog/fbc_pbiupdatesblog/announcing-the-retirement-of-r-and-python-visuals-in-power-bi/5400748)) |
+| New streaming and push models | October 31, 2027 | You cannot create new ones after this. Existing streaming models are not affected ([source](https://learn.microsoft.com/en-us/power-bi/connect-data/service-real-time-streaming)) |
+
+### No end date announced
+
+| Feature | Status |
+|---------|--------|
+| Bing-based Map and Filled map visuals | "Scheduled for deprecation," no date. Use Azure Maps for new work. See [Maps](#maps) |
+| Dataflow Gen1 | Legacy, still supported. See [Dataflows](#dataflows) |
+| Premium P SKUs | Phased out as agreements end. See [Licensing](#licensing) |
+
+**Find what affects you:** make a list of your published reports, open each one, and note any Q&A, R, Python, or Bing map visuals. Rebuild the ones people rely on first, and compare the numbers before you delete the old version.
 
 ---
 
@@ -3409,33 +3660,81 @@ A: Check:
 - [ ] Implement Row-Level Security
 - [ ] Optimize performance
 - [ ] Build dynamic reports with bookmarks
-- [ ] Create custom visuals
+- [ ] Save a report as a [project](docs/pbip-tmdl-git.md) and track changes
+
+---
+
+## Certification Exams
+
+You do not need a certificate to use Power BI. If you want one, two Microsoft exams cover it:
+
+| Exam | For | Skills measured (Microsoft outline) |
+|------|-----|-------------------------------------|
+| [PL-300](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-300) Power BI Data Analyst | People who build reports and models | Prepare data 25-30%, model data 25-30%, visualize and analyze 25-30%, manage and secure 15-20% (outline dated April 20, 2026) |
+| [DP-600](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-600) Fabric Analytics Engineer | People who build larger solutions in Microsoft Fabric | Maintain a solution 25-30%, prepare data 45-50%, semantic models 25-30% (outline dated October 19, 2026) |
+
+Read the current outline before you study, because it changes. This guide is not an exam course and does not cover everything on either exam.
 
 ---
 
 ## Additional Resources
 
-- **Microsoft Learn:** [Power BI Documentation](https://learn.microsoft.com/power-bi/)
+- **Microsoft Learn:** [Power BI Documentation](https://learn.microsoft.com/en-us/power-bi/) and [What's new](https://learn.microsoft.com/en-us/power-bi/fundamentals/whats-new)
 - **SQLBI:** Advanced DAX patterns - [sqlbi.com](https://sqlbi.com)
 - **DAX Guide:** Function reference - [dax.guide](https://dax.guide)
-- **Power BI Community:** Forums and discussions - [community.powerbi.com](https://community.powerbi.com)
+- **Power BI Community:** Forums and discussions - [community.fabric.microsoft.com](https://community.fabric.microsoft.com)
 
 ---
 
 ## Congratulations!
 
-You now have the knowledge to build amazing Power BI reports! Remember:
+You now have a solid base for building Power BI reports. Remember:
 
 1. **Start simple** - Build basic reports first
 2. **Learn DAX gradually** - Master basics before advanced
 3. **Practice regularly** - Try new techniques on real data
 4. **Ask for help** - Community forums are friendly!
-5. **Keep learning** - Power BI is constantly improving
+5. **Keep learning** - Power BI changes every month, so check dates on anything you read, including this guide
+6. **Tie out your numbers** - A report is only useful if its totals agree with the source
+
+---
+
+## Important Disclaimer
+
+**THIS GUIDE IS FOR INFORMATIONAL AND EDUCATIONAL PURPOSES ONLY.**
+
+**AI-Assisted Content:** This guide was written and edited with the help of artificial intelligence (AI), using publicly available information about Power BI. AI can produce statements that sound right and are wrong. The formulas and scripts were not all run in Power BI before publication, and you should not assume a licensed professional has checked every statement.
+
+**Not Professional Advice:** This guide is not accounting, tax, legal, security, or technical advice, and it does not replace a professional who knows your facts. Your data, systems, and reporting requirements are your own, and the examples may not fit them.
+
+**No Professional Relationship:** Reading, downloading, or using this guide, opening an issue, or suggesting a change does not create a CPA-client, attorney-client, or any other professional relationship with the authors, contributors, or any firm associated with them. Replies to issues are general information too. Professional services are provided only under a signed engagement letter. That letter governs those services, and nothing here changes it.
+
+**Accuracy Not Guaranteed:** The content may be incomplete, out of date, or wrong. Features, prices, limits, and dates change. Confirm them with Microsoft before you buy, plan, or rely on them.
+
+**Your Responsibility:** You are responsible for:
+- Testing formulas, code, and techniques on a copy of your data before you use them
+- Agreeing report totals with your source records before anyone relies on a report
+- Testing security, including row-level security, before you share a report
+- Backing up your files, and following the laws, contracts, and policies that apply to your data
+
+**Sample Data:** The companies, people, and amounts in the examples and sample files are invented.
+
+**No Warranty:** This guide, including its templates, examples, formulas, and sample files, is provided **"AS IS" and "AS AVAILABLE," WITHOUT WARRANTY OF ANY KIND**, express or implied, including any implied warranty of merchantability, fitness for a particular purpose, accuracy, or non-infringement.
+
+**Limitation of Liability:** **TO THE FULLEST EXTENT PERMITTED BY LAW, THE AUTHORS, CONTRIBUTORS, PUBLISHERS, AND ANY FIRM OR ORGANIZATION ASSOCIATED WITH THEM ARE NOT LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR FOR ANY LOST PROFITS, LOST DATA, TAXES, PENALTIES, OR INTEREST, ARISING FROM THIS GUIDE OR ITS USE. THIS APPLIES WHATEVER THE LEGAL THEORY, INCLUDING NEGLIGENCE**, and even if they were told such damages were possible. Some places do not allow some of these limits, so part of this may not apply to you. If one part cannot be enforced, the rest still applies.
+
+**No Affiliation:** Power BI, Microsoft Fabric, Excel, and Azure are trademarks of the Microsoft group of companies. This is an independent guide. It is not endorsed by, sponsored by, or affiliated with Microsoft. Other product names belong to their owners and are used only to identify the products.
+
+**Do Not Post Confidential Information:** Issues and pull requests can be read by others. Do not include client data, credentials, or personal information. Nothing you post here is confidential or privileged.
+
+**Outside Links:** Links are for convenience. We do not control or endorse those sites, and their content can change.
+
+**If you do not agree with this disclaimer, please do not use this guide.**
 
 ---
 
 **The Ultimate Power BI Guide**
 
-*This guide is maintained and updated regularly. Contributions are welcome!*
+*Contributions and corrections are welcome!*
 
-*Last updated: November 2024*
+*Last updated: December 2026*
